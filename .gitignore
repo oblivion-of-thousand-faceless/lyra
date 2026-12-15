@@ -18,6 +18,9 @@ docs/LYRA.artifact.html
 ЗВІТ.md
 brain/
 docs/screenshots/*.jpg
+# the Ukrainian set for the local documentation (frontend/scripts-screenshots.mjs); the README uses the English one
+docs/screenshots/d-*.png
+docs/screenshots/m-*.png
 frontend/tsconfig.tsbuildinfo
 .shots/
 

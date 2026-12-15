@@ -143,6 +143,17 @@ class DashboardSearchDemoTest extends IntegrationTest {
     }
 
     @Test
+    void demo_seed_in_english_writes_the_english_practice() throws Exception {
+        Res r = post("/api/demo/seed?lang=en");
+        assertThat(r.status()).as(r.text()).isEqualTo(200);
+        var names = new java.util.ArrayList<String>();
+        get("/api/clients").body().forEach(c -> names.add(c.get("name").asText()));
+        assertThat(names).contains("Olivia", "Nina").doesNotContain("Оксана");
+        long first = get("/api/clients").body().get(0).get("id").asLong();
+        assertThat(get("/api/clients/" + first + "/goals").body().get(0).get("title").asText()).matches("[ -~]+");
+    }
+
+    @Test
     void demo_leaves_nothing_behind_in_the_shared_tables() throws Exception {
         post("/api/demo/seed");
         // The event and the news items live in tables with no therapist_id, so the cascade will not take

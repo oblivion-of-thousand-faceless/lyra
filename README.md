@@ -10,13 +10,19 @@ The project explores what it takes to put an LLM inside a product where the data
 sensitive, the cost has to stay tiny, and the feature must keep working when the model
 does not.
 
-| Today screen | Session note | Client portal (mobile) |
-|---|---|---|
-| ![Today](docs/screenshots/d-today.png) | ![Session](docs/screenshots/d-session.png) | ![Portal](docs/screenshots/m-portal.png) |
+| Today | Session note (SOAP) |
+|---|---|
+| ![Today screen: next session, what happened since the last one, the day's appointments](docs/screenshots/today.png) | ![Session: the therapist's raw notes structured into a SOAP note](docs/screenshots/session-note-soap.png) |
+| **Client overview** | **Measures (PHQ-9, GAD-7)** |
+| ![Client card: risk flags, treatment goals, measures and mood](docs/screenshots/client-overview.png) | ![Measures tab: PHQ-9 and GAD-7 scores with severity bands and history](docs/screenshots/client-measures.png) |
+
+<p align="center"><img src="docs/screenshots/portal-mobile.png" width="300" alt="Client portal on a phone: the day, the line of the day, check-in"><br><sub>Client portal on a phone</sub></p>
 
 The UI is bilingual (Ukrainian and English, with a test that keeps the translation keys in
-sync); the screenshots show the Ukrainian locale with generated demo data. No real client
-data is in this repository.
+sync). The screenshots show the English locale with fictional demo data
+(`./reseed-demo.sh http://localhost:8810 en`). They were taken without an API key, so the
+SOAP note in the second one comes from the local fallback structurer ("Built by: local");
+with a key the same button calls the model. No real client data is in this repository.
 
 ## The AI part
 

@@ -6,8 +6,13 @@
 # header only when it mints a new token, so the second read (after the delete) came back
 # empty, every write that followed was rejected as a forged request, and the run ended with a
 # deleted account and no replacement.
+#
+# Usage: ./reseed-demo.sh [base-url] [uk|en]. The language picks the set of fictional clients
+# and the cabinet's own language; English is what the README screenshots show.
 set -e
 BASE=${1:-http://localhost:8810}
+LANG_CODE=${2:-uk}
+if [ "$LANG_CODE" = en ]; then NAME="Anna Reed"; else NAME="Демо Терапевт"; fi
 EMAIL=demo@lyra.local
 PASS=demo-demo-demo-1
 JAR=$(mktemp)
@@ -27,8 +32,8 @@ post() { # method url body label
 
 post POST /api/auth/login "{\"email\":\"$EMAIL\",\"password\":\"$PASS\"}" login
 post DELETE /api/account "{\"password\":\"$PASS\"}" deleted
-post POST /api/auth/register "{\"email\":\"$EMAIL\",\"password\":\"$PASS\",\"name\":\"Демо Терапевт\"}" registered
-post POST /api/demo/seed '' seeded
+post POST /api/auth/register "{\"email\":\"$EMAIL\",\"password\":\"$PASS\",\"name\":\"$NAME\",\"lang\":\"$LANG_CODE\"}" registered
+post POST "/api/demo/seed?lang=$LANG_CODE" '' seeded
 
 rm -f "$JAR"
 [ -z "$FAILED" ] && echo "done" || { echo "FAILED:$FAILED"; exit 1; }

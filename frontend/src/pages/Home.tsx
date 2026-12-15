@@ -47,7 +47,7 @@ export function HomePage() {
   useEffect(() => { const id = window.setInterval(() => setNow(new Date()), 60_000); return () => window.clearInterval(id); }, []);
 
   const seed = useMutation({
-    mutationFn: api.demoSeed,
+    mutationFn: () => api.demoSeed(lang),
     onSuccess: () => { qc.invalidateQueries(); toast.success(t('common.done')); },
     onError: (e) => toast.error((e as Error).message),
   });

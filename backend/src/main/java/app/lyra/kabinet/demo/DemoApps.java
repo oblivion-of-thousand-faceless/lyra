@@ -37,7 +37,7 @@ public class DemoApps {
     private static final Logger log = LoggerFactory.getLogger(DemoApps.class);
     private static final String CODE = "polaris_atlas";
     /** Who gets it: enough history to read, and not so much that the marathon is already over. */
-    private static final Map<String, Integer> WITH_APP = Map.of("Ніна", 24, "Андрій", 17);
+    private static final Map<String, Integer> WITH_APP = Map.of("Ніна", 24, "Андрій", 17, "Nina", 24, "Andrew", 17);
 
     private final AppsService apps;
     private final ClientRepository clients;

@@ -113,7 +113,8 @@ export const api = {
   deleteTask: (id: number) => request<void>('DELETE', `/api/tasks/${id}`),
   prep: (id: number) => request<T.ClientPrepData>('GET', `/api/clients/${id}/prep`),
   search: (q: string) => request<T.SearchHit[]>('GET', `/api/search${qs({ q })}`),
-  demoSeed: () => request<{ clients: number }>('POST', '/api/demo/seed'),
+  // the sample practice is written in the language the cabinet is shown in
+  demoSeed: (lang: T.Lang) => request<{ clients: number }>('POST', `/api/demo/seed?lang=${lang}`),
 
   clients: (p: { q?: string; archived?: boolean; status?: string; tag?: string; summary?: boolean } = {}) => request<T.Client[]>('GET', `/api/clients${qs(p)}`),
   clientTags: () => request<string[]>('GET', '/api/clients/tags'),

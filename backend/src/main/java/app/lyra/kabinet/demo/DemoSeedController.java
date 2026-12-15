@@ -38,6 +38,7 @@ import app.lyra.kabinet.therapist.CurrentTherapist;
 import org.springframework.http.HttpStatus;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
@@ -47,6 +48,11 @@ import java.util.Map;
 import java.util.Random;
 import java.util.UUID;
 
+import app.lyra.kabinet.demo.DemoContent.Entry;
+import app.lyra.kabinet.demo.DemoContent.Person;
+
+import static app.lyra.kabinet.demo.DemoContent.thought;
+
 /**
  * Demo data for an empty practice: 8 clients with a realistic history —
  * sessions, notes, homework, goals, measures, check-ins and appointments a week ahead.
@@ -55,8 +61,6 @@ import java.util.UUID;
 @RestController
 @Transactional
 public class DemoSeedController {
-    private record Person(String name, String channel, String status, String tags, String request, String risk, String city) {}
-
     private static final List<Person> PEOPLE = List.of(
             new Person("Оксана", "mindly", "active", "[\"тривога\",\"КПТ\"]", "Панічні атаки, страх метро", "", "Полтава"),
             new Person("Андрій", "in_person", "active", "[\"вигорання\"]", "Вигорання на роботі, безсоння", "low", "Харків"),
@@ -74,8 +78,6 @@ public class DemoSeedController {
      * across ten different people, and the showcase read as one therapy copied eight times. Each set
      * follows that person's own presenting problem from the card above, and moves.
      */
-    private record Entry(String text, int mood, List<String> tags) {}
-
     /** One entry per person, in their own words about their own work. */
     private static final List<Entry> JOURNAL = List.of(
             new Entry("Доїхала дві зупинки сама. На вході думала, що не витримаю, а на виході здивувалася, що все.", 4, List.of("метро", "страх")),
@@ -113,15 +115,6 @@ public class DemoSeedController {
             thought("Побачила його з новою дружиною в місті", "Він рушив далі, а я застрягла", "сум", 65,
                     "Я досі згадую той рік", "Я працюю, бачуся з друзями, поїхала сама в Карпати; рік тому не виходила з дому",
                     "Ми рушили обоє, просто різними дорогами", 30));
-
-    private static Map<String, Object> thought(String situation, String thought, String emotion, int intensity,
-                                               String forIt, String against, String alternative, int after) {
-        var f = new java.util.LinkedHashMap<String, Object>();
-        f.put("situation", situation); f.put("thought", thought); f.put("emotion", emotion);
-        f.put("intensity", intensity); f.put("evidence_for", forIt); f.put("evidence_against", against);
-        f.put("alternative", alternative); f.put("intensity_after", after);
-        return f;
-    }
 
     private static final List<List<String>> RAW = List.of(
             // Оксана — panic, the metro
@@ -205,8 +198,12 @@ public class DemoSeedController {
         this.demoApps = demoApps;
     }
 
+    /**
+     * {@code lang} picks the set of fictional people: {@code uk} or {@code en}. Without it the practice
+     * gets the language its therapist registered with.
+     */
     @PostMapping("/api/demo/seed")
-    Map<String, Object> seed() {
+    Map<String, Object> seed(@RequestParam(required = false) String lang) {
         Long tid = current.id();
         if (!clients.findAllByTherapistIdAndArchivedAtIsNull(tid).isEmpty()) {
             throw new ApiException(HttpStatus.CONFLICT, "cabinet is not empty");
@@ -215,12 +212,13 @@ public class DemoSeedController {
         // every practice on the instance: whoever put them there is who may take them away
         var me = current.get();
         me.setDemoSeededAt(java.time.Instant.now());
+        DemoContent dc = "en".equals(lang == null || lang.isBlank() ? me.getLang() : lang) ? DemoContent.EN : UK;
         Random rnd = new Random(42);
         ZoneId zone = ZoneId.of("Europe/Kyiv");
         LocalDate today = LocalDate.now(zone);
         int created = 0;
-        for (int i = 0; i < PEOPLE.size(); i++) {
-            Person p = PEOPLE.get(i);
+        for (int i = 0; i < dc.people().size(); i++) {
+            Person p = dc.people().get(i);
             var c = new Client();
             c.setTherapistId(tid);
             c.setName(p.name());
@@ -232,8 +230,9 @@ public class DemoSeedController {
             c.setCity(p.city());
             c.setCountryCode("UA");
             c.setRegionCode(RegionLookup.regionOf(p.city(), "UA"));
-            c.setFeeDefault(new BigDecimal(p.channel().equals("mindly") ? "1100" : "1500"));
-            c.setFrequency("раз на тиждень");
+            c.setFeeDefault(new BigDecimal(p.channel().equals("mindly") ? dc.feeMarketplace() : dc.feeDirect()));
+            c.setCurrency(dc.currency());
+            c.setFrequency(dc.frequency());
             c = clients.save(c);
             created++;
 
@@ -241,8 +240,8 @@ public class DemoSeedController {
             intake.setTherapistId(tid);
             intake.setClientId(c.getId());
             intake.setRequest(p.request());
-            intake.setExpectations("Менше тривоги, більше контролю над реакціями");
-            intake.setRisks(p.risk().equals("medium") ? "Епізоди пригніченості; суїцидальних думок не називає" : "");
+            intake.setExpectations(dc.expectations());
+            intake.setRisks(p.risk().equals("medium") ? dc.intakeRisk() : "");
             intakes.save(intake);
 
             // memo: a small thought that must not be forgotten at the start of the appointment
@@ -252,21 +251,20 @@ public class DemoSeedController {
                 memo.setClientId(c.getId());
                 memo.setClientUuid(UUID.randomUUID().toString());
                 memo.setKind("memo");
-                memo.setText(List.of("спитати про день народження сестри", "перевірити, чи вийшло говорити з керівником",
-                        "нагадати про перерву на два тижні у травні").get(i));
+                memo.setText(dc.memos().get(i));
                 memo.setCapturedAt(Instant.now().minus(Duration.ofDays(1 + i)));
                 notes.save(memo);
             }
 
             // goals
-            var g1 = goal(tid, c.getId(), "Знизити тривогу в повсякденних ситуаціях");
-            var g2 = goal(tid, c.getId(), "Відновити режим сну");
+            var g1 = goal(tid, c.getId(), dc.goalAnxiety());
+            var g2 = goal(tid, c.getId(), dc.goalSleep());
             g2.setVisibleToClient(true); goals.save(g2);
             if (i % 2 == 0) {
                 // the client's own goal from the portal + a self-assessment
-                var own = goal(tid, c.getId(), i == 0 ? "Гуляти щодня хоча б 20 хвилин" : "Дзвонити мамі раз на тиждень без сварки");
+                var own = goal(tid, c.getId(), i == 0 ? dc.ownGoalFirst() : dc.ownGoalOther());
                 own.setCreatedBy("client"); own.setVisibleToClient(true); goals.save(own);
-                var ou = new GoalUpdate(); ou.setGoalId(own.getId()); ou.setScore(4 + i % 3); ou.setNote("Стало трохи легше"); ou.setBy("client"); ou.setAt(Instant.now().minus(Duration.ofDays(3))); goalUpdates.save(ou);
+                var ou = new GoalUpdate(); ou.setGoalId(own.getId()); ou.setScore(4 + i % 3); ou.setNote(dc.ownGoalNote()); ou.setBy("client"); ou.setAt(Instant.now().minus(Duration.ofDays(3))); goalUpdates.save(ou);
             }
 
             // sessions: 4–6 weekly ones going backwards
@@ -280,7 +278,7 @@ public class DemoSeedController {
                 s.setFee(c.getFeeDefault());
                 if (k > 1) s.setPaidAt(Instant.now().minus(Duration.ofDays(7L * k)));
                 // this person's own notes, oldest first — not a shared pool that made every card read alike
-                var theirs = RAW.get(i % RAW.size());
+                var theirs = dc.raw().get(i % dc.raw().size());
                 String raw = theirs.get((n - k) % theirs.size());
                 var structured = HeuristicProtocol.structure("protocol", raw);
                 // for a third of the people the last session still has no note — that way the home screen shows "Sessions without a note"
@@ -291,7 +289,7 @@ public class DemoSeedController {
                     s.setProtocolGenerated(json.write(structured));
                     s.setProtocolSource("heuristic");
                 }
-                if (k == 1 && p.risk().equals("medium")) { s.setRiskLevel("medium"); s.setRiskNote("Знижений настрій, без плану самопошкодження"); }
+                if (k == 1 && p.risk().equals("medium")) { s.setRiskLevel("medium"); s.setRiskNote(dc.sessionRiskNote()); }
                 if (k > 1) s.setPaidAmount(c.getFeeDefault());
                 s = sessions.save(s);
                 // The meeting that session was. Without it nobody in the demo had ever met: the calendar
@@ -311,7 +309,7 @@ public class DemoSeedController {
                         var h = new Homework();
                         h.setTherapistId(tid); h.setClientId(c.getId()); h.setSessionId(s.getId());
                         h.setText(line.strip()); h.setDueOn(k == 1 ? today.plusDays(5) : today.minusWeeks(k).plusDays(6));
-                        if (k == 2 || rnd.nextBoolean()) { h.setDoneAt(Instant.now().minus(Duration.ofDays(2))); h.setDoneBy("client"); h.setReflection("Вийшло 4 дні з 7, найважче — увечері"); h.setReflectedAt(h.getDoneAt()); }
+                        if (k == 2 || rnd.nextBoolean()) { h.setDoneAt(Instant.now().minus(Duration.ofDays(2))); h.setDoneBy("client"); h.setReflection(dc.homeworkReflection()); h.setReflectedAt(h.getDoneAt()); }
                         homework.save(h);
                     }
                 }
@@ -332,8 +330,8 @@ public class DemoSeedController {
                 var ch = new Checkin();
                 ch.setTherapistId(tid); ch.setClientId(c.getId());
                 ch.setMood(2 + rnd.nextInt(3) + (d < 5 ? 1 : 0));
-                ch.setNote(d % 3 == 0 ? "Важкий день на роботі" : "");
-                ch.setTags(json.write(d % 3 == 0 ? List.of("робота", "втома") : d % 2 == 0 ? List.of("сон", "прогулянка") : List.of("друзі")));
+                ch.setNote(d % 3 == 0 ? dc.checkinNote() : "");
+                ch.setTags(json.write(d % 3 == 0 ? dc.checkinTagsWork() : d % 2 == 0 ? dc.checkinTagsRest() : dc.checkinTagsFriends()));
                 ch.setAt(Instant.now().minus(Duration.ofDays(d)));
                 checkins.save(ch);
             }
@@ -344,11 +342,11 @@ public class DemoSeedController {
             if (!p.status().equals("finished")) {
                 // this person's own words. One sentence shared by everybody made seven clients write the
                 // identical entry, which is the first thing a search or a second card shows you.
-                var own = JOURNAL.get(i % JOURNAL.size());
+                var own = dc.journal().get(i % dc.journal().size());
                 entry(tid, c.getId(), "journal", own.text(), own.mood(), own.tags(), null, false, 2);
-                entry(tid, c.getId(), "thought", "", 3, own.tags(), THOUGHTS.get(i % THOUGHTS.size()), false, 1);
-                if (i == 1) entry(tid, c.getId(), "journal", "Це тільки для мене.", 2, List.of(), null, true, 1);
-                if (i == 0) entry(tid, c.getId(), "gratitude", "Сонце зранку · кава з подругою · дочитала книжку", 4, List.of("друзі"), null, false, 0);
+                entry(tid, c.getId(), "thought", "", 3, own.tags(), dc.thoughts().get(i % dc.thoughts().size()), false, 1);
+                if (i == 1) entry(tid, c.getId(), "journal", dc.privateEntry(), 2, List.of(), null, true, 1);
+                if (i == 0) entry(tid, c.getId(), "gratitude", dc.gratitude(), 4, dc.gratitudeTags(), null, false, 0);
                 // The weeks before that. A journal with two entries in it draws an empty calendar, no
                 // rhythm down the page and nothing from «a month ago» — every part of the screen that
                 // shows what keeping one *gives* a person stayed blank in the demo. Runs and gaps, like
@@ -357,7 +355,7 @@ public class DemoSeedController {
                 int[] back = {4, 5, 6, 9, 12, 13, 14, 19, 23, 24, 27, 30, 31, 34, 38, 45};
                 for (int k = 0; k < back.length; k++) {
                     if ((k + i) % 5 == 4) continue;                       // each person skips different days
-                    var line = EARLIER.get((k + i * 3) % EARLIER.size());
+                    var line = dc.earlier().get((k + i * 3) % dc.earlier().size());
                     // three things set apart by a dot are «три добрі речі»; everything else is an ordinary entry
                     entry(tid, c.getId(), line.contains(" · ") ? "gratitude" : "journal", line, 2 + (k + i) % 3, List.of(), null, false, back[k]);
                 }
@@ -367,19 +365,12 @@ public class DemoSeedController {
             // The last line is the therapist's and unread, except for the first client, where the client
             // wrote last: the inbox and the portal's badge both have something true to show.
             if (!p.status().equals("finished") && i < 4) {
-                String[][] talk = {
-                        {"client", "Добрий день. Вправа з диханням учора не пішла — збиваюсь на третьому колі.", "150"},
-                        {"therapist", "Це нормально на початку. Спробуйте коротше: два кола замість чотирьох, і рахуйте вголос.", "146"},
-                        {"client", "Спробую сьогодні ввечері.", "145"},
-                        {"client", "Вийшло! Два кола — і справді легше.", "120"},
-                        {"therapist", "Радію. Принесіть це на сесію — подивимось, що саме допомогло.", "98"},
-                        {"therapist", "Нагадую про опитувальник перед зустріччю, це п'ять хвилин.", "26"},
-                };
-                int said = i == 0 ? talk.length - 1 : talk.length;
+                var talk = dc.talk();
+                int said = i == 0 ? talk.size() - 1 : talk.size();
                 for (int k = 0; k < said; k++) {
                     var m = new app.lyra.kabinet.message.Message();
-                    m.setTherapistId(tid); m.setClientId(c.getId()); m.setSender(talk[k][0]); m.setBody(talk[k][1]);
-                    m.setSentAt(Instant.now().minus(Duration.ofHours(Long.parseLong(talk[k][2]) + i * 3L)));
+                    m.setTherapistId(tid); m.setClientId(c.getId()); m.setSender(talk.get(k).get(0)); m.setBody(talk.get(k).get(1));
+                    m.setSentAt(Instant.now().minus(Duration.ofHours(Long.parseLong(talk.get(k).get(2)) + i * 3L)));
                     if (k < said - 1) m.setReadAt(m.getSentAt().plus(Duration.ofMinutes(40)));
                     messages.save(m);
                 }
@@ -388,15 +379,7 @@ public class DemoSeedController {
             if (!p.risk().isEmpty()) {
                 var sp = new SafetyPlan();
                 sp.setTherapistId(tid); sp.setClientId(c.getId());
-                var sec = new java.util.LinkedHashMap<String, Object>();
-                sec.put("warning_signs", "Не хочу вставати зранку, скасовую плани з друзями, думки «нічого не зміниться»");
-                sec.put("coping", "Вийти на вулицю на 10 хвилин; дихання 4-7-8; гарячий душ; плейлист «спокій»");
-                sec.put("people", "Оля (подруга) — можна просто посидіти разом; брат Андрій");
-                sec.put("places", "Кавʼярня на розі, парк біля дому, бібліотека");
-                sec.put("professionals", "Терапевт — написати в Telegram; сімейна лікарка");
-                sec.put("environment", "Ліки тримати у брата; не пити алкоголь на самоті");
-                sec.put("reasons", "Пес Бублик, мандрівка до Львова восени, мама");
-                sp.setSections(json.write(sec));
+                sp.setSections(json.write(dc.safetyPlan()));
                 safety.save(sp);
             }
             // appointments for the coming week
@@ -422,13 +405,13 @@ public class DemoSeedController {
             }
         }
         // unattached thoughts
-        for (String t : List.of("Спитати Оксану про сон і кордони з мамою", "Ідея: групова зустріч для тривожних клієнтів", "Перечитати про поведінкову активацію")) {
+        for (String t : dc.looseNotes()) {
             var n = new Note();
             n.setTherapistId(tid); n.setClientUuid(UUID.randomUUID().toString()); n.setText(t);
             n.setCapturedAt(Instant.now().minus(Duration.ofHours(rnd.nextInt(48))));
             notes.save(n);
         }
-        seedFeed();
+        seedFeed(dc);
         // the companion app last, and only once these rows exist for everybody else: it lives in
         // another process and the connection it writes points at a client this transaction has not
         // committed yet
@@ -448,7 +431,7 @@ public class DemoSeedController {
      * the `demo` tag) and is cleaned up together with the demo account. The event is seeded already finished —
      * it falls inside the rule's 12-hour window, but will drop out of it on its own.
      */
-    private void seedFeed() {
+    private void seedFeed(DemoContent dc) {
         if (!cfg.alerts() && regionEvents.count() == 0) {
             var e = new RegionEvent();
             e.setSource("demo");
@@ -456,7 +439,7 @@ public class DemoSeedController {
             e.setRegionCode("UA-63");           // Kharkiv region: that is where Андрій and Денис live
             e.setCountryCode("UA");
             e.setKind("air_raid");
-            e.setTitle("Харківська область");
+            e.setTitle(dc.regionTitle());
             e.setSeverity("high");
             e.setStartedAt(Instant.now().minus(Duration.ofHours(2)));
             e.setEndedAt(Instant.now().minus(Duration.ofHours(1)));
@@ -471,8 +454,8 @@ public class DemoSeedController {
                         "Cognitive behavioural therapy for anxiety in adults",
                         "Огляд 41 дослідження: КПТ зменшує симптоми тривоги в дорослих сильніше за список очікування. Певність доказів помірна.",
                         "A review of 41 trials: CBT reduces anxiety symptoms in adults more than waitlist. Certainty of evidence is moderate."),
-                new Item("НПА", "https://npa-ua.org/news/demo-supervision",
-                        "Оновлені рекомендації щодо супервізії практикуючих психологів",
+                new Item(dc.localNewsSource(), "https://npa-ua.org/news/demo-supervision",
+                        dc.localNewsTitle(),
                         "Асоціація оновила рекомендації: мінімум одна групова супервізія на місяць для практиків із навантаженням понад 15 клієнтів.",
                         "The association updated its guidance: at least one group supervision per month for practitioners with more than 15 clients."),
                 new Item("JAMA Psychiatry", "https://jamanetwork.com/journals/jamapsychiatry/demo",
@@ -488,7 +471,7 @@ public class DemoSeedController {
             n.setSummaryUk(p.uk());
             n.setSummaryEn(p.en());
             n.setPublishedAt(Instant.now().minus(Duration.ofDays(1)));
-            n.setTags(json.write(List.of(p.source().equals("НПА") ? "uk" : "en", "demo")));
+            n.setTags(json.write(List.of(p.source().equals(dc.localNewsSource()) ? dc.localNewsTag() : "en", "demo")));
             n.setScore(score);
             n.setPickedOn(LocalDate.now(ZoneId.of("Europe/Kyiv")));
             newsItems.save(n);
@@ -544,5 +527,53 @@ public class DemoSeedController {
         // the risk item (the last one) is only set deliberately: otherwise the whole demo group would be "high risk"
         out.set(items - 1, riskItem ? 1 : 0);
         return out;
+    }
+
+    /** The Ukrainian practice: the constants above plus the lines the seeder used to carry inline. */
+    private static final DemoContent UK = new DemoContent(
+            "uk", "UAH", "1100", "1500", "раз на тиждень",
+            PEOPLE, RAW, JOURNAL, THOUGHTS, EARLIER,
+            "Менше тривоги, більше контролю над реакціями",
+            "Епізоди пригніченості; суїцидальних думок не називає",
+            List.of("спитати про день народження сестри", "перевірити, чи вийшло говорити з керівником",
+                    "нагадати про перерву на два тижні у травні"),
+            "Знизити тривогу в повсякденних ситуаціях",
+            "Відновити режим сну",
+            "Гуляти щодня хоча б 20 хвилин",
+            "Дзвонити мамі раз на тиждень без сварки",
+            "Стало трохи легше",
+            "Знижений настрій, без плану самопошкодження",
+            "Вийшло 4 дні з 7, найважче — увечері",
+            "Важкий день на роботі",
+            List.of("робота", "втома"),
+            List.of("сон", "прогулянка"),
+            List.of("друзі"),
+            "Це тільки для мене.",
+            "Сонце зранку · кава з подругою · дочитала книжку",
+            List.of("друзі"),
+            List.of(
+                    List.of("client", "Добрий день. Вправа з диханням учора не пішла — збиваюсь на третьому колі.", "150"),
+                    List.of("therapist", "Це нормально на початку. Спробуйте коротше: два кола замість чотирьох, і рахуйте вголос.", "146"),
+                    List.of("client", "Спробую сьогодні ввечері.", "145"),
+                    List.of("client", "Вийшло! Два кола — і справді легше.", "120"),
+                    List.of("therapist", "Радію. Принесіть це на сесію — подивимось, що саме допомогло.", "98"),
+                    List.of("therapist", "Нагадую про опитувальник перед зустріччю, це п'ять хвилин.", "26")),
+            ukPlan(),
+            List.of("Спитати Оксану про сон і кордони з мамою", "Ідея: групова зустріч для тривожних клієнтів", "Перечитати про поведінкову активацію"),
+            "Харківська область",
+            "НПА",
+            "Оновлені рекомендації щодо супервізії практикуючих психологів",
+            "uk");
+
+    private static Map<String, Object> ukPlan() {
+        var sec = new java.util.LinkedHashMap<String, Object>();
+        sec.put("warning_signs", "Не хочу вставати зранку, скасовую плани з друзями, думки «нічого не зміниться»");
+        sec.put("coping", "Вийти на вулицю на 10 хвилин; дихання 4-7-8; гарячий душ; плейлист «спокій»");
+        sec.put("people", "Оля (подруга) — можна просто посидіти разом; брат Андрій");
+        sec.put("places", "Кавʼярня на розі, парк біля дому, бібліотека");
+        sec.put("professionals", "Терапевт — написати в Telegram; сімейна лікарка");
+        sec.put("environment", "Ліки тримати у брата; не пити алкоголь на самоті");
+        sec.put("reasons", "Пес Бублик, мандрівка до Львова восени, мама");
+        return sec;
     }
 }
