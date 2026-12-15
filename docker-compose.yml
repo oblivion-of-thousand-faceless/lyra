@@ -1,0 +1,52 @@
+# Production-like run: PostgreSQL + the app. `docker compose up -d`
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kabinet
+      POSTGRES_USER: kabinet
+      POSTGRES_PASSWORD: ${KABINET_DB_PASSWORD:-kabinet}
+    volumes:
+      - kabinet-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kabinet -d kabinet"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KABINET_DB_URL: jdbc:postgresql://db:5432/kabinet
+      KABINET_DB_USER: kabinet
+      KABINET_DB_PASSWORD: ${KABINET_DB_PASSWORD:-kabinet}
+      KABINET_PORT: 8810
+      KABINET_PUBLIC_BASE_URL: ${KABINET_PUBLIC_BASE_URL:-}
+      KABINET_ANTHROPIC_API_KEY: ${KABINET_ANTHROPIC_API_KEY:-}
+      KABINET_REGISTRATION_OPEN: ${KABINET_REGISTRATION_OPEN:-true}
+      # companion apps: the key must match POLARIS_SERVICE_KEY on the Atlas side
+      KABINET_APP_POLARIS_URL: ${KABINET_APP_POLARIS_URL:-}
+      KABINET_APP_POLARIS_KEY: ${KABINET_APP_POLARIS_KEY:-}
+      KABINET_MAIL_HOST: ${KABINET_MAIL_HOST:-}
+      KABINET_MAIL_USER: ${KABINET_MAIL_USER:-}
+      KABINET_MAIL_PASSWORD: ${KABINET_MAIL_PASSWORD:-}
+      KABINET_MAIL_FROM: ${KABINET_MAIL_FROM:-LYRA <no-reply@lyra.local>}
+    volumes:
+      - kabinet-files:/app/data
+    ports:
+      - "8810:8810"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8810/api/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+
+volumes:
+  kabinet-db:
+  kabinet-files:

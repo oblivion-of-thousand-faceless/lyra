@@ -1,0 +1,1266 @@
+/* The LYRA design system. Tokens are CSS variables; Tailwind v4 reads them through @theme inline.
+ * The light theme is the default (this is a product other people look at), the dark one follows the
+ * system or an explicit choice (data-theme). No layout here — values and base styles only. */
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/onest";
+/* the words that matter — the day's line, the journal's question — are set in a serif, roman and italic */
+@import "@fontsource-variable/lora";
+@import "@fontsource-variable/lora/wght-italic.css";
+
+/* The portal's sidebar is a rail below 1024px and a sidebar above it — unless the person folded it,
+   in which case it stays a rail at any width (`data-rail` on the root). One variant, so twenty rules
+   do not each have to know about the fold. */
+@custom-variant wide {
+  @media (min-width: 1024px) {
+    :root:not([data-rail]) & { @slot; }
+  }
+}
+
+:root {
+  --bg: #f2f6f9;
+  --panel: #ffffff;
+  --panel-2: #f6f9fb;
+  --panel-3: #eaf0f5;
+  --line: #e1e8ef;
+  --line-strong: #c7d2dd;
+  --text: #0f1621;
+  --text-2: #4e5663;
+  --text-3: #646c7e;
+  --navy: #092732;
+  --navy-2: #0e3a4a;
+  --aqua: #1ef3e4;
+  --primary: #00706a;
+  --primary-soft: rgba(0, 144, 138, .12);
+  --success: #07714b;
+  --success-ink: #fff;
+  --success-soft: rgba(8, 125, 84, .12);
+  /* an avatar is the name's own hue at the skin's lightness: fixed values made every face on a night
+     screen a pastel blob, and the brightest object in a dark room */
+  --avatar-fill: 88%;
+  --avatar-ink: 28%;
+  --warning: #805a00;
+  --warning-soft: rgba(146, 103, 0, .14);
+  --danger: #bb2a2a;
+  --danger-soft: rgba(201, 45, 45, .10);
+  --violet: #4857c2;
+  --violet-soft: rgba(78, 95, 211, .12);
+  --brand: #092732;
+  --shadow: 0 1px 2px rgba(9, 39, 50, .04), 0 6px 20px -14px rgba(9, 39, 50, .18);
+  --shadow-2: 0 2px 4px rgba(9, 39, 50, .05), 0 16px 40px -20px rgba(9, 39, 50, .28);
+  --shadow-lg: 0 30px 80px -24px rgba(9, 39, 50, .45);
+  --shadow-cta: 0 10px 24px -12px rgba(9, 39, 50, .55);
+  --backdrop: rgba(9, 39, 50, .45);
+  /* atmosphere: two glows on the canvas and the hero gradient — what separates a product from an admin panel */
+  --glow-1: rgba(30, 243, 228, .16);
+  --glow-2: rgba(97, 179, 255, .14);
+  --hero-grad: linear-gradient(135deg, #e3fffb 0%, #eaf4ff 55%, #f7f9ff 100%);
+  /* The featured tile: the one block on a screen that carries colour instead of paper — the day's
+     words, the next meeting, the programme. Three stops of one deep family and the ink that survives on
+     all of them; `contrast.test.ts` checks every stop as a ground. Deep on every skin, light ones too:
+     a screen made only of white cards on a pale ground has no place for the eye to land. */
+  --feat-a: #0b4f57;
+  --feat-b: #0a3344;
+  --feat-c: #136b62;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #cfe9e6;
+  /* the status rings around an avatar: attention, something new, quiet */
+  --ring-attention: #d43f3f;
+  --ring-new: #1ef3e4;
+  --ring-quiet: #c7d2dd;
+  /* lightness of the colour bands on people's cards: pastel on light, deep on dark */
+  --band-l1: 93%;
+  --band-l2: 96%;
+
+  /* ------------------------------------------------------------------ FORM
+   * A skin is not a palette. These are the knobs that make it a different world: how round things are,
+   * how much air they hold, whether they lift off the canvas or are drawn with a line, how a label
+   * speaks, how fast it all moves, how heavy a chart's ink is. Colour is above; form is here.
+   * `--elev` is a model, not a value: a skin that says "lines only" says `none` and means it. */
+  --r-card: 20px;
+  --r-inner: 14px;
+  --r-field: 10px;
+  /* the most repeated shape in the product: a button, a chip, a tab. A skin that is square has to be
+     able to say so here, or its whole world stays pill-shaped. */
+  --r-pill: 999px;
+  /* the smallest shape in the product: a legend swatch, a chart bar, a day in a calendar */
+  --r-mark: 5px;
+  --pad: 20px;
+  --gap: 16px;
+  --elev: var(--shadow);
+  --edge: 1px solid var(--line);
+  --label-tracking: 0;
+  --label-case: none;
+  --dur: 200ms;
+  --ease: cubic-bezier(.05, .7, .1, 1);
+  --ink: 1.5px;
+  /* The main action. It used to be `--navy` on every skin, and on the three dark ones navy on a dark
+     panel is 1.15:1 — the Save button was a dark rectangle on a dark card. A CTA has to be legible in
+     the world it lives in, so each skin says what its own is. */
+  --cta: var(--navy);
+  --cta-ink: #fff;
+  --cta-hover: var(--navy-2);
+  /* what may be written on top of --primary at 4.5:1 */
+  --on-primary: #fff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --cta: #2ee6d6;
+  --cta-ink: #04231f;
+  --cta-hover: #56efe2;
+  --on-primary: #04231f;
+  --bg: #0b1117;
+  --panel: #121a22;
+  --panel-2: #18222c;
+  --panel-3: #1f2b37;
+  --line: #24303c;
+  --line-strong: #3a4956;
+  --text: #e8eef4;
+  --text-2: #aab6c2;
+  --text-3: #87939f;
+  --navy: #0e3a4a;
+  --navy-2: #124a5d;
+  --primary: #2cc7bf;
+  --primary-soft: rgba(44, 199, 191, .16);
+  --success: #2fbf86;
+  --success-ink: #05261a;
+  --success-soft: rgba(47, 191, 134, .16);
+  --avatar-fill: 26%;
+  --avatar-ink: 84%;
+  --warning: #e8b13a;
+  --warning-soft: rgba(232, 177, 58, .16);
+  --danger: #f17d7d;
+  --danger-soft: rgba(239, 107, 107, .14);
+  --violet: #95a1f1;
+  --violet-soft: rgba(139, 152, 240, .16);
+  --brand: #e8eef4;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -18px rgba(0, 0, 0, .6);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, .35), 0 16px 40px -20px rgba(0, 0, 0, .7);
+  --shadow-lg: 0 30px 80px -24px rgba(0, 0, 0, .8);
+  --shadow-cta: 0 10px 24px -12px rgba(0, 0, 0, .7);
+  --backdrop: rgba(0, 0, 0, .6);
+  --glow-1: rgba(44, 199, 191, .10);
+  --glow-2: rgba(97, 179, 255, .08);
+  --hero-grad: linear-gradient(135deg, #10262c 0%, #12202c 55%, #121a22 100%);
+  --feat-a: #0f5f60;
+  --feat-b: #0c3350;
+  --feat-c: #1a4f7a;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #c9e6ea;
+  --ring-attention: #ef6b6b;
+  --ring-new: #2cc7bf;
+  --ring-quiet: #3a4956;
+  --band-l1: 20%;
+  --band-l2: 16%;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1117; --panel: #121a22; --panel-2: #18222c; --panel-3: #1f2b37; --line: #24303c; --line-strong: #3a4956;
+    --text: #e8eef4; --text-2: #aab6c2; --text-3: #87939f; --navy: #0e3a4a; --navy-2: #124a5d;
+    --primary: #2cc7bf; --primary-soft: rgba(44, 199, 191, .16); --success: #2fbf86; --success-ink: #05261a; --success-soft: rgba(47, 191, 134, .16);
+    --avatar-fill: 26%; --avatar-ink: 84%;
+    --warning: #e8b13a; --warning-soft: rgba(232, 177, 58, .16); --danger: #f17d7d; --danger-soft: rgba(239, 107, 107, .14);
+    --violet: #95a1f1; --violet-soft: rgba(139, 152, 240, .16); --brand: #e8eef4;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 10px 28px -18px rgba(0, 0, 0, .6); --shadow-lg: 0 30px 80px -24px rgba(0, 0, 0, .8);
+    --backdrop: rgba(0, 0, 0, .6); color-scheme: dark;
+    --shadow-2: 0 2px 4px rgba(0, 0, 0, .35), 0 16px 40px -20px rgba(0, 0, 0, .7); --shadow-cta: 0 10px 24px -12px rgba(0, 0, 0, .7);
+    --glow-1: rgba(44, 199, 191, .10); --glow-2: rgba(97, 179, 255, .08);
+    --hero-grad: linear-gradient(135deg, #10262c 0%, #12202c 55%, #121a22 100%);
+    --feat-a: #0f5f60;
+    --feat-b: #0c3350;
+    --feat-c: #1a4f7a;
+    --feat-ink: #ffffff;
+    --feat-ink-2: #c9e6ea;
+    --ring-attention: #ef6b6b; --ring-new: #2cc7bf; --ring-quiet: #3a4956;
+    --band-l1: 20%; --band-l2: 16%;
+    /* The default setting is "system", so this is the block most first visitors actually get — and it
+       is the one the CTA tokens were forgotten in: navy on this panel is 1.44:1, the dark rectangle on
+       a dark card that the whole fix existed to remove. The contrast test now reads this block too. */
+    --cta: #2ee6d6; --cta-ink: #04231f; --cta-hover: #56efe2; --on-primary: #04231f;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-panel-3: var(--panel-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-navy: var(--navy);
+  --color-navy-2: var(--navy-2);
+  --color-brand: var(--brand);
+  --color-aqua: var(--aqua);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-ring-attention: var(--ring-attention);
+  --color-ring-new: var(--ring-new);
+  --color-ring-quiet: var(--ring-quiet);
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Manrope Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora Variable", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --radius-card: var(--r-card);
+  --radius-inner: var(--r-inner);
+  --radius-field: var(--r-field);
+  --radius-pill: var(--r-pill);
+  --radius-mark: var(--r-mark);
+  --color-cta: var(--cta);
+  --color-cta-ink: var(--cta-ink);
+  --color-cta-hover: var(--cta-hover);
+  --color-on-primary: var(--on-primary);
+  /* `shadow-card` is the skin's lift, not a fixed shadow. It pointed at `--shadow`, which every skin
+     still defines, so «paper and ink: lines only» — a skin whose whole idea is `--elev: none` — kept
+     lifting every card in the practice that had not been moved onto `Card` yet. */
+  --shadow-card: var(--elev);
+  --shadow-2: var(--shadow-2);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-cta: var(--shadow-cta);
+}
+
+/* The form, applied in one place. A component asks for `surface` and gets whatever the skin says a
+ * surface is; nothing about roundness, edges or lift is written at a call site any more. */
+@layer components {
+  .surface {
+    background: var(--panel);
+    border-radius: var(--r-card);
+    border: var(--edge);
+    box-shadow: var(--elev);
+  }
+  .surface-2 { border-radius: var(--r-inner); }
+  /* The rail is opaque paper by default. Over a living ground it lets the scene through — a wood that
+     stops dead at the sidebar's edge is a wood behind a wall, and the gust from the emblem beside the
+     name was invisible where it was pressed (Taras, 2026-09-22). Text on it keeps its contrast: the
+     ground is at most a tint over the panel, never the panel over nothing. */
+  .rail { background: var(--panel); }
+  :root[data-ambient] .rail { background: color-mix(in oklab, var(--panel) 86%, transparent); }
+
+  /* ---- the portal's tiles ------------------------------------------------------------------------
+   * Three weights, so a screen has somewhere for the eye to land. `surface` is paper. `tile-tint` is
+   * paper with the skin's colour breathed into it — for what supports the main thing. `tile-feat` is
+   * the main thing: colour instead of paper, light falling across it, a grain so the gradient reads
+   * as material rather than as CSS. All three stay opaque: the contrast test cannot see through alpha.
+   * (Taras, 2026-09-22: «все на рівні сайту за 100 грн» — every block was the same white rectangle.) */
+  .tile-tint {
+    background: color-mix(in oklab, var(--primary) 8%, var(--panel));
+    border-radius: var(--r-card);
+    border: 1px solid color-mix(in oklab, var(--primary) 16%, var(--line));
+  }
+  .tile-feat {
+    position: relative; isolation: isolate; overflow: hidden;
+    color: var(--feat-ink);
+    border-radius: var(--r-card);
+    background:
+      radial-gradient(120% 90% at 100% 0%, color-mix(in oklab, var(--feat-c) 92%, white) 0%, transparent 58%),
+      radial-gradient(90% 80% at 0% 100%, var(--feat-c) 0%, transparent 60%),
+      linear-gradient(140deg, var(--feat-a) 0%, var(--feat-b) 100%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset, 0 18px 36px -26px color-mix(in oklab, var(--feat-b) 80%, black);
+  }
+  /* the grain: one tiny SVG of noise, soft-lit over the gradient */
+  .tile-feat::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    opacity: .38; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .tile-feat .feat-2 { color: var(--feat-ink-2); }
+  /* what is pressed on a featured tile: the ink becomes the button, the tile's own colour its label */
+  .btn-feat {
+    display: inline-flex; align-items: center; gap: .45rem;
+    border-radius: var(--r-pill); padding: .6rem 1.05rem;
+    font-weight: 650; font-size: 14.5px; line-height: 1;
+    background: var(--feat-ink); color: var(--feat-b);
+    transition: transform var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .btn-feat:hover { transform: translateY(-1px); }
+  .btn-feat:active { transform: translateY(0) scale(.98); }
+  .btn-feat[aria-pressed="true"] { background: var(--feat-c); color: var(--feat-ink); box-shadow: 0 0 0 1.5px var(--feat-ink) inset; }
+  .btn-feat-ghost {
+    display: inline-flex; align-items: center; gap: .45rem;
+    border-radius: var(--r-pill); padding: .6rem 1rem;
+    font-weight: 600; font-size: 14.5px; line-height: 1;
+    color: var(--feat-ink); box-shadow: 0 0 0 1.5px color-mix(in oklab, var(--feat-ink) 38%, transparent) inset;
+    transition: box-shadow var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .btn-feat-ghost:hover { box-shadow: 0 0 0 1.5px var(--feat-ink) inset; }
+  .btn-feat-quiet { color: var(--feat-ink-2); font-size: 14px; font-weight: 600; border-radius: var(--r-pill); padding: .5rem .7rem; }
+  .btn-feat-quiet:hover { color: var(--feat-ink); }
+
+  /* ---- the bento ---------------------------------------------------------------------------------
+   * One column on a phone, six from 768, twelve from 1200 — tiles say how many they take. */
+  .bento { display: grid; gap: var(--gap); grid-template-columns: minmax(0, 1fr); }
+  .bento > * { min-width: 0; }
+  /* air between tiles is part of the composition: at 20px a featured tile's shadow touched the tile
+     under it and the whole screen read as glued together (Taras, 2026-09-22) */
+  @media (min-width: 768px) { .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(var(--gap) * 1.4); } }
+  @media (min-width: 1200px) { .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: calc(var(--gap) * 1.85); } }
+  .bento-col { display: grid; align-content: start; gap: inherit; }
+  .bento-col > * { min-width: 0; }
+
+  /* type that grows with the window instead of staying the size it was on a laptop */
+  .t-display { font-family: var(--font-display); font-weight: 800; letter-spacing: -.025em; line-height: 1.02; font-size: clamp(2.1rem, 1.2rem + 2.9vw, 4.4rem); text-wrap: balance; }
+  .t-quote { font-family: var(--font-serif); font-style: italic; line-height: 1.22; font-size: clamp(1.5rem, 1.05rem + 1.25vw, 2.5rem); text-wrap: balance; }
+  .t-title { font-family: var(--font-display); font-weight: 750; letter-spacing: -.01em; font-size: clamp(1.1rem, 1rem + .35vw, 1.4rem); line-height: 1.15; }
+  .t-figure { font-family: var(--font-display); font-weight: 800; letter-spacing: -.03em; line-height: .95; font-variant-numeric: tabular-nums; font-size: clamp(2.6rem, 1.8rem + 2.2vw, 4.6rem); }
+  /* a grid track is `auto`, which means max-content: one long unbreakable line inside any card made
+     the whole column wider than the phone, and `overflow-x: clip` on the body then hid the right edge
+     of every screen rather than wrapping it */
+  .stack { display: grid; gap: var(--gap); }
+  .stack > * { min-width: 0; }
+  .pad { padding: var(--pad); }
+  /* a card's own air. Written here rather than as `p-5` at thirty call sites, because a skin that
+     says "generous" or "tight" has to be able to mean it. */
+  .pad-x { padding-inline: var(--pad); }
+  .pad-y { padding-block: calc(var(--pad) * .65); }
+  /* a card's head: more air above, where it meets the card's own edge, than below, where the content
+     begins. It lives here and not as `pt-5 pb-3` so that a caller who wants a flush header can say
+     `pt-0` and be obeyed — a utility always outranks this layer, and half of it written as utilities
+     meant `px-0` won on one axis while `pt-0` lost on the other. */
+  .pad-head { padding-block: var(--pad) calc(var(--pad) * .6); }
+  /* a row inside a card. The skins declare 14px of air on cyberpunk and 24 on paws, and then every
+     row in the portal wrote `px-4 py-3 sm:px-5` by hand — so a skin's air stopped at the card's own
+     edge and the queue was sixteen pixels different between the two, all of it in the header. */
+  .pad-row { padding: calc(var(--pad) * .6) calc(var(--pad) * .8); }
+  @media (min-width: 640px) { .pad-row { padding: calc(var(--pad) * .65) var(--pad); } }
+  .pill { border-radius: var(--r-pill); }
+  /* a chart's own line weight. It lived on the SVG as `strokeWidth="var(--ink)"`, and a presentation
+     attribute is not a place every browser substitutes a custom property in — where it does not, the
+     line falls back to SVG's default 1px hairline instead of the skin's 1.25–2px */
+  .ink-line { stroke-width: var(--ink, 1.5px); }
+  /* a band behind a chart is a mark like any other: `rx="4"` as an SVG attribute is a shape written
+     at a call site, and it stayed four pixels round on a skin whose whole idea is square */
+  .band { rx: var(--r-mark); }
+  /* a label speaks the way the skin speaks: quietly here, in wide caps under neon */
+  .label { letter-spacing: var(--label-tracking); text-transform: var(--label-case); }
+}
+
+/* ----------------------------------------------------------------- NAVIGATION
+ * One mark that moves. A highlight that simply appears somewhere else makes the eye search; a single
+ * object gliding to the new row makes the navigation feel like one thing. It is placed on the first
+ * measurement (no class yet) and only then allowed to glide. */
+/* left is 0 because the position comes from the measurement: keeping the gutter here *and* translating
+   by a measured left put the mark twelve pixels to the right of the row it was marking, and wider than
+   an indented child by the same amount. */
+.nav-mark {
+  position: absolute;
+  left: 0; top: 0;
+  z-index: 0;
+  border-radius: var(--r-inner);
+  background: var(--primary-soft);
+  pointer-events: none;
+}
+.nav-mark.is-moving { transition: transform var(--dur) var(--ease), height var(--dur) var(--ease); }
+@media (prefers-reduced-motion: reduce) { .nav-mark.is-moving { transition: none; } }
+
+/* ------------------------------------------------------------------ SKIN TILE
+ * A preview shows the design, not a dot of colour: the ground, a card with that skin's own radius and
+ * edge, and a hint of whatever it puts on the canvas. A circle of paint would say nothing about the
+ * one thing that actually differs (Taras, 2026-09-19: "скіни повинні міняти дизайн"). */
+.skin-tile {
+  position: relative; display: block; height: 44px; overflow: hidden;
+  border-radius: 9px; border: 1px solid var(--line);
+}
+.skin-tile.is-on { box-shadow: 0 0 0 2px var(--primary); }
+.skin-tile::after {
+  content: ""; position: absolute; left: 6px; right: 6px; top: 10px; bottom: 6px;
+}
+/* …and the skin's own action colour inside that card, because a palette without its button is half
+   the skin: three of the seven tiles used to be near-identical white rectangles */
+.skin-tile::before {
+  content: ""; position: absolute; z-index: 1; left: 11px; bottom: 11px; width: 16px; height: 7px;
+  border-radius: var(--tile-cta-r, 999px); background: var(--tile-cta, #092732);
+}
+.skin-tile[data-tile="system"] { --tile-cta: #092732; --tile-cta-r: 999px; background: linear-gradient(105deg, #f2f6f9 50%, #0b1117 50%); }
+.skin-tile[data-tile="system"]::after { background: linear-gradient(105deg, #fff 50%, #121a22 50%); border-radius: 6px; }
+.skin-tile[data-tile="light"] { --tile-cta: #092732; --tile-cta-r: 999px; background: #f2f6f9; }
+.skin-tile[data-tile="light"]::after { background: #fff; border-radius: 6px; box-shadow: 0 2px 5px -3px rgba(9,39,50,.5); }
+.skin-tile[data-tile="dark"] { --tile-cta: #2ee6d6; --tile-cta-r: 999px; background: #0b1117; }
+.skin-tile[data-tile="dark"]::after { background: #121a22; border-radius: 6px; }
+/* starry sky: soft and deep, stars on the ground */
+.skin-tile[data-tile="night"] { --tile-cta: #8ea8ff; --tile-cta-r: 999px;
+  background: #070b18;
+  background-image:
+    radial-gradient(1px 1px at 4px 5px, #fff 50%, transparent),
+    radial-gradient(1px 1px at 22px 4px, #cdd8ff 50%, transparent),
+    radial-gradient(1px 1px at 36px 10px, #fff 50%, transparent),
+    radial-gradient(1px 1px at 12px 26px, #fff 50%, transparent);
+}
+.skin-tile[data-tile="night"]::after { background: rgba(20,29,61,.85); border-radius: 7px; }
+/* cyberpunk: square, edged with light, scan lines */
+.skin-tile[data-tile="cyber"] { --tile-cta: #ff2fb0; --tile-cta-r: 2px;
+  background: #08060f;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
+}
+.skin-tile[data-tile="cyber"]::after { background: #120d1f; border-radius: 2px; border: 1px solid #ff2fb0; }
+/* paws: round, generous, warm */
+.skin-tile[data-tile="paws"] { --tile-cta: #5b3c24; --tile-cta-r: 999px; background: #fdf6ee; }
+.skin-tile[data-tile="paws"]::after {
+  background: #fffdfa; border-radius: 9px;
+  box-shadow: 0 3px 7px -4px rgba(91,60,36,.7);
+}
+/* forest: paper and ink, lines only */
+.skin-tile[data-tile="forest"] { --tile-cta: #1f3a2a; --tile-cta-r: 4px; background: #eef3ee; }
+.skin-tile[data-tile="forest"]::after { background: #fff; border-radius: 5px; border: 1px solid #bccdbe; }
+/* the seasons: the year in one tile — blossom, leaf, amber, snow */
+.skin-tile[data-tile="season"] { --tile-cta: #5a3414; --tile-cta-r: 999px; background: conic-gradient(from 225deg, #ffd3e1 0 25%, #cfe6a8 0 50%, #ffc27a 0 75%, #d7e9fb 0); }
+.skin-tile[data-tile="season"]::after { background: #fffdf9; border-radius: 9px; }
+
+/* ---------------------------------------------------------------------- ICONS
+ * Our own marks, in two layers: `.ink` is the stroke, `.wash` the fill that flows in when the mark
+ * becomes active. The wash arrives from slightly small, so a tab feels pressed rather than recoloured;
+ * `--dur`/`--ease` come from the skin, so a calm skin moves calmly. */
+.lyra-icon { flex: none; }
+.lyra-icon .ink { stroke: currentColor; fill: none; }
+.lyra-icon .dot { fill: currentColor; opacity: .9; }
+.lyra-icon .wash {
+  fill: currentColor;
+  opacity: 0;
+  transform: scale(.8);
+  transform-origin: 12px 12px;
+  transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.lyra-icon.is-active .wash { opacity: .18; transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .lyra-icon .wash { transition: none; }
+}
+
+/* The mood scale. A native range input so the keyboard, the screen reader and the platform's own touch
+ * handling all work; the track is drawn behind it, the thumb is 32px because a thumb is a thumb, and the
+ * whole control is 44px tall. */
+.mood-range { -webkit-tap-highlight-color: transparent; }
+.mood-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 32px; height: 32px; border-radius: 999px;
+  background: var(--panel); border: 3px solid var(--primary);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .35); cursor: grab;
+}
+.mood-range:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.06); }
+.mood-range::-moz-range-thumb {
+  width: 32px; height: 32px; border-radius: 999px;
+  background: var(--panel); border: 3px solid var(--primary); cursor: grab;
+}
+.mood-range::-moz-range-track { background: transparent; }
+.mood-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--primary); outline-offset: 3px; }
+/* the thumb springs into its stop, and the word and the face change with it: every step should feel
+   like moving something rather than like a number ticking over */
+.mood-range::-webkit-slider-thumb { transition: transform 260ms cubic-bezier(.2, 1.5, .4, 1); }
+.mood-word { animation: mood-in 240ms cubic-bezier(.05, .7, .1, 1); }
+@keyframes mood-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+
+/* Base styles live in @layer base — outside a layer they would beat Tailwind's utilities. */
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100dvh;
+    /* no horizontal page scroll: fixed elements (toasts) must not shift the layout */
+    overflow-x: clip;
+  }
+  /* The glow on the canvas: a fixed layer under everything, transparent to clicks — and, in the
+     client's portal, tinted by how the day actually went. `--mood-tint` is set once a check-in exists
+     and removed when it does not, so a day nobody has answered for looks exactly as it always did. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(1100px 620px at 78% 108%, var(--mood-tint, transparent), transparent 70%),
+      radial-gradient(900px 520px at 8% -8%, var(--glow-1), transparent 60%),
+      radial-gradient(760px 460px at 100% 0%, var(--glow-2), transparent 60%);
+    transition: background var(--dur) var(--ease);
+  }
+  :root[data-quiet] body::before { transition: none; }
+  body > * { position: relative; z-index: 1; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -.01em; }
+  * { box-sizing: border-box; }
+  :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
+  button { cursor: pointer; font: inherit; color: inherit; }
+  button:disabled { cursor: default; }
+  input, textarea, select { font: inherit; color: inherit; }
+  textarea { resize: vertical; }
+  input[type="date"], input[type="time"], input[type="datetime-local"] { min-height: 40px; }
+  /* iOS zooms the page when a field with a font smaller than 16px takes focus — on a phone fields stay 16px */
+  @media (max-width: 767px) {
+    input, textarea, select { font-size: 16px !important; }
+  }
+  html { overflow-x: clip; }
+  ::selection { background: var(--primary-soft); }
+}
+
+/* Quiet animations that respect prefers-reduced-motion */
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in { animation: fade-in .18s ease-out; }
+  .slide-up { animation: slide-up .22s cubic-bezier(.2, .8, .2, 1); }
+  /* pop-in never touches translate: that is left to the utilities centring the dialog (-50%) */
+  .pop-in { animation: pop-in .22s cubic-bezier(.2, .8, .2, 1); }
+  @media (min-width: 640px) { .sm\:slide-in-right { animation: slide-in-right .26s cubic-bezier(.2, .8, .2, 1); } .sm\:pop-in { animation: pop-in .22s cubic-bezier(.2, .8, .2, 1); } }
+}
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide-up { from { opacity: 0; translate: 0 10px } to { opacity: 1; translate: 0 0 } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(24px) } to { opacity: 1; transform: none } }
+@keyframes pop-in { from { opacity: 0; scale: .96 } to { opacity: 1; scale: 1 } }
+
+/* Scrolling without jumps on a phone */
+.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+/* A row that scrolls with its scrollbar hidden reads as a card cut off at the edge rather than as
+   something to push — on a desktop, where there is no thumb to try it with, that is all it reads as.
+   The last inch fades, which is what every horizontal shelf does to say "there is more". */
+.scroll-x.no-scrollbar {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+
+
+/* The day column in the calendar */
+.cal-grid { display: grid; grid-template-columns: 56px repeat(var(--days, 7), minmax(0, 1fr)); }
+
+/* The status ring around an avatar on the home screen: the colour says how the person is today */
+.ring { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--ring-quiet); }
+.ring-attention { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--ring-attention); }
+.ring-new { box-shadow: 0 0 0 2px var(--panel), 0 0 0 5px var(--ring-new); }
+
+/* The living logo: the strings sway and a quiet aquamarine wave travels slowly along the top band of the lyre.
+   The wave stays inside the header (overflow: hidden), it never floods the page — as in the first version Taras liked. */
+.lyre-string { transform-box: fill-box; transform-origin: center; }
+.color-wave {
+  position: absolute; left: var(--wx); top: var(--wy, 50%); width: 3200px; height: 3200px; margin: -1600px 0 0 -1600px;
+  border-radius: 50%; z-index: -1; pointer-events: none; opacity: 0; scale: .04;
+  background: radial-gradient(circle, rgba(30, 243, 228, .22) 0%, rgba(30, 243, 228, .13) 18%, rgba(97, 179, 255, .06) 36%, transparent 55%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lyre:hover .lyre-string, .lyre:focus-visible .lyre-string { animation: pluck .9s cubic-bezier(.2, .8, .2, 1) both; }
+  .lyre:hover .lyre-frame { filter: drop-shadow(0 0 3px rgba(30, 243, 228, .8)); }
+  .color-wave { animation: color-wave 4.5s cubic-bezier(.15, .4, .25, 1) forwards; }
+}
+@keyframes pluck {
+  0% { transform: translateX(0) } 18% { transform: translateX(1.6px) } 36% { transform: translateX(-1.3px) }
+  54% { transform: translateX(.9px) } 72% { transform: translateX(-.5px) } 100% { transform: translateX(0) }
+}
+@keyframes color-wave {
+  0% { opacity: 0; scale: .04 } 25% { opacity: .9 } 70% { opacity: .45 } 100% { opacity: 0; scale: 1 }
+}
+
+/* ======================================================================== SKINS
+ * A skin is a second set of values for the same tokens, plus — where it earns it — one decorative
+ * layer of its own. Structure below never changes: a skin repaints, it does not rebuild. The client
+ * chooses one in the portal, and it travels to a connected mini-app so both look like one product
+ * (Taras, 2026-09-19: "теми з зміною не тільки гами, а й доповненням дизайну").
+ */
+
+/* ---------------------------------------------------------------- starry sky */
+:root[data-skin="night"] {
+  --bg: #070b18;
+  --panel: #0e1530;
+  --panel-2: #141d3d;
+  --panel-3: #1b2550;
+  --line: #1e2950;
+  --line-strong: #37457e;
+  --text: #e9edff;
+  --text-2: #b3bce4;
+  --text-3: #858eba;
+  --navy: #16204a;
+  --navy-2: #1d2a63;
+  --aqua: #9fc0ff;
+  --primary: #8ea8ff;
+  --primary-soft: rgba(142, 168, 255, .16);
+  --success: #5fd1a4;
+  --success-ink: #05261a;
+  --success-soft: rgba(95, 209, 164, .16);
+  --avatar-fill: 28%;
+  --avatar-ink: 86%;
+  --warning: #f0c05a;
+  --warning-soft: rgba(240, 192, 90, .16);
+  --danger: #ff7b9c;
+  --danger-soft: rgba(255, 123, 156, .16);
+  --violet: #b098ff;
+  --violet-soft: rgba(166, 139, 255, .18);
+  --brand: #e9edff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 12px 32px -20px rgba(0, 0, 0, .8);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, .55), 0 20px 48px -24px rgba(0, 0, 0, .85);
+  --shadow-lg: 0 30px 80px -24px rgba(0, 0, 0, .9);
+  --shadow-cta: 0 10px 28px -14px rgba(142, 168, 255, .7);
+  --backdrop: rgba(4, 7, 18, .7);
+  --glow-1: rgba(120, 150, 255, .20);
+  --glow-2: rgba(180, 130, 255, .14);
+  --hero-grad: linear-gradient(140deg, #182350 0%, #131b3d 55%, #0d1430 100%);
+  --feat-a: #2b2f8f;
+  --feat-b: #1b1f5e;
+  --feat-c: #5a3aa8;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #d5d9ff;
+  --ring-attention: #ff7b9c;
+  --ring-new: #8ea8ff;
+  --ring-quiet: #37457e;
+  --band-l1: 22%;
+  --band-l2: 17%;
+  /* the sky is the depth, so panels sit on it quietly: soft edges, a long shadow, ordinary air */
+  --r-card: 22px;
+  --r-inner: 16px;
+  --elev: 0 1px 2px rgba(0, 0, 0, .5), 0 18px 48px -26px rgba(0, 0, 0, .9);
+  --edge: 1px solid var(--line);
+  --ink: 1.5px;
+  /* navy on this ground is 1.15:1 — the light is the action here */
+  --cta: #8ea8ff;
+  --cta-ink: #0a0f22;
+  --cta-hover: #a6b9ff;
+  --on-primary: #0a0f22;
+  color-scheme: dark;
+}
+/* The sky itself. Three tiled layers drifting at their own speeds, so the depth comes from parallax
+ * rather than from opacity: the previous version had eight untiled stars at viewport percentages —
+ * eight dots at any window size — blinking in unison on one phase, which no sky does. */
+:root[data-skin="night"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    /* near: sparse and bright */
+    radial-gradient(1.6px 1.6px at 118px 96px, #fff 50%, transparent),
+    radial-gradient(1.4px 1.4px at 402px 318px, #e7edff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 246px 512px, #fff 50%, transparent),
+    /* middle */
+    radial-gradient(1.1px 1.1px at 44px 212px, #cdd8ff 50%, transparent),
+    radial-gradient(1.2px 1.2px at 268px 62px, #fff 50%, transparent),
+    radial-gradient(1px 1px at 172px 286px, #b9c6ff 50%, transparent),
+    /* far dust */
+    radial-gradient(.8px .8px at 38px 54px, #9fb0ff 50%, transparent),
+    radial-gradient(.8px .8px at 126px 138px, #fff 50%, transparent),
+    /* and one aurora that stays where it is */
+    radial-gradient(900px 380px at 70% -10%, rgba(140, 120, 255, .12), transparent 70%);
+  background-size:
+    620px 620px, 620px 620px, 620px 620px,
+    340px 340px, 340px 340px, 340px 340px,
+    180px 180px, 180px 180px,
+    100% 100%;
+  background-repeat: repeat, repeat, repeat, repeat, repeat, repeat, repeat, repeat, no-repeat;
+  opacity: .95;
+  animation: sky-drift 300s linear infinite;
+}
+/* In the client's portal the sky is drawn for real — stars that twinkle on their own phases, the
+   person's own lights among them — so the tiled one steps aside rather than doubling it. */
+/* the living ground carries the whole scene now: the older static layer of every skin goes away with it —
+   the frame of a connected app cut a rectangle out of that layer, which read as a grey box in the corner */
+:root[data-ambient] body::after { display: none; }
+/* the near layer travels a full tile while the far one travels a third of the distance: parallax */
+@keyframes sky-drift {
+  from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
+  to {
+    background-position:
+      -620px 310px, -620px 310px, -620px 310px,
+      -340px 170px, -340px 170px, -340px 170px,
+      -180px 90px, -180px 90px,
+      0 0;
+  }
+}
+
+/* ------------------------------------------------------------------ cyberpunk */
+:root[data-skin="cyber"] {
+  --bg: #08060f;
+  --panel: #120d1f;
+  --panel-2: #1a1330;
+  --panel-3: #241a42;
+  --line: #2b2050;
+  --line-strong: #4a3580;
+  --text: #f4ecff;
+  --text-2: #bcabe0;
+  --text-3: #9081b3;
+  --navy: #2a1050;
+  --navy-2: #3a1a6b;
+  --aqua: #22e0ff;
+  --primary: #ff57bf;
+  --primary-soft: rgba(255, 47, 176, .18);
+  --success: #2ef2a8;
+  --success-ink: #032314;
+  --success-soft: rgba(46, 242, 168, .16);
+  --avatar-fill: 24%;
+  --avatar-ink: 88%;
+  --warning: #ffc83d;
+  --warning-soft: rgba(255, 200, 61, .16);
+  --danger: #ff806e;      /* a red of its own, not another shade of the brand magenta */
+  --danger-soft: rgba(255, 128, 110, .16);
+  --violet: #b890ff;
+  --violet-soft: rgba(183, 143, 255, .2);
+  --brand: #22e0ff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 10px 30px -18px rgba(255, 47, 176, .45);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, .6), 0 18px 44px -20px rgba(34, 224, 255, .4);
+  --shadow-lg: 0 30px 80px -24px rgba(0, 0, 0, .9);
+  --shadow-cta: 0 0 0 1px rgba(255, 47, 176, .5), 0 10px 30px -12px rgba(255, 47, 176, .8);
+  --backdrop: rgba(6, 4, 14, .75);
+  --glow-1: rgba(255, 47, 176, .16);
+  --glow-2: rgba(34, 224, 255, .14);
+  --hero-grad: linear-gradient(135deg, #2a0f4a 0%, #16102e 55%, #0d0a1c 100%);
+  --feat-a: #7a1466;
+  --feat-b: #2a0f5c;
+  --feat-c: #a3176f;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #ffd1f1;
+  --ring-attention: #ff6a52;
+  --ring-new: #22e0ff;
+  --ring-quiet: #4a3580;
+  --band-l1: 24%;
+  --band-l2: 18%;
+  /* a screen you are looking through: square, tight, drawn with light instead of lifted by shadow */
+  --r-card: 8px;
+  --r-inner: 6px;
+  --r-field: 4px;
+  --pad: 14px;
+  --gap: 12px;
+  --elev: none;
+  --edge: 1px solid var(--line-strong);
+  --label-tracking: .14em;
+  --label-case: uppercase;
+  --dur: 140ms;
+  --ink: 1.25px;
+  --r-pill: 4px;
+  --r-mark: 1px;
+  --cta: #ff2fb0;
+  --cta-ink: #14030d;
+  --cta-hover: #ff57c0;
+  --on-primary: #14030d;
+  color-scheme: dark;
+}
+/* the screen you are looking through: scan lines, and light that leaks from the edges */
+:root[data-skin="cyber"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px),
+    radial-gradient(60% 40% at 100% 100%, rgba(34, 224, 255, .10), transparent 70%);
+}
+:root[data-skin="cyber"] :focus-visible { outline-color: var(--aqua); box-shadow: 0 0 0 4px rgba(34, 224, 255, .25); }
+
+/* ----------------------------------------------------------------------- paws */
+:root[data-skin="paws"] {
+  --bg: #fdf6ee;
+  --panel: #fffdfa;
+  --panel-2: #fbf2e7;
+  --panel-3: #f4e7d7;
+  --line: #ecdfcd;
+  --line-strong: #d8c3a6;
+  --text: #2f2317;
+  --text-2: #6b5643;
+  --text-3: #766551;
+  --navy: #5b3c24;
+  --navy-2: #714c2e;
+  --aqua: #ffb26b;
+  --primary: #884f29;
+  --primary-soft: rgba(150, 87, 45, .14);
+  --success: #3d6639;
+  --success-ink: #fff;
+  --success-soft: rgba(75, 125, 70, .16);
+  --warning: #755517;
+  --warning-soft: rgba(146, 105, 28, .18);
+  --danger: #9e1f44;      /* crimson, not the skin's brown: see the distinctness check in contrast.test.ts */
+  --danger-soft: rgba(190, 45, 85, .13);
+  --violet: #6a4f91;
+  --violet-soft: rgba(127, 98, 169, .16);
+  --brand: #5b3c24;
+  --shadow: 0 1px 2px rgba(91, 60, 36, .05), 0 8px 24px -16px rgba(91, 60, 36, .3);
+  --shadow-2: 0 2px 6px rgba(91, 60, 36, .07), 0 18px 44px -22px rgba(91, 60, 36, .4);
+  --shadow-cta: 0 10px 24px -12px rgba(91, 60, 36, .5);
+  --backdrop: rgba(47, 35, 23, .45);
+  --glow-1: rgba(255, 178, 107, .22);
+  --glow-2: rgba(194, 112, 58, .12);
+  --hero-grad: linear-gradient(135deg, #ffeeda 0%, #fdf3e6 55%, #fffaf3 100%);
+  --feat-a: #8a4a2b;
+  --feat-b: #6b3425;
+  --feat-c: #94522f;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #ffe9d8;
+  --ring-attention: #c0355e;
+  --ring-new: #ffb26b;
+  --ring-quiet: #d8c3a6;
+  --band-l1: 92%;
+  --band-l2: 96%;
+  /* soft and generous: nothing has a hard edge, everything has room */
+  --r-card: 26px;
+  --r-inner: 20px;
+  --r-field: 14px;
+  --pad: 24px;
+  --gap: 20px;
+  --elev: 0 2px 4px rgba(91, 60, 36, .06), 0 16px 40px -24px rgba(91, 60, 36, .45);
+  --edge: 1px solid transparent;
+  --dur: 240ms;
+  --ink: 2px;
+  --r-pill: 999px;
+  --r-mark: 7px;
+  color-scheme: light;
+}
+/* small paws crossing the canvas, low enough to be felt rather than seen */
+:root[data-skin="paws"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .85;
+  background-image:
+    radial-gradient(5px 6px at 40px 30px, rgba(194, 112, 58, .16) 60%, transparent 62%),
+    radial-gradient(2.6px 3px at 33px 21px, rgba(194, 112, 58, .16) 60%, transparent 62%),
+    radial-gradient(2.6px 3px at 40px 17px, rgba(194, 112, 58, .16) 60%, transparent 62%),
+    radial-gradient(2.6px 3px at 47px 21px, rgba(194, 112, 58, .16) 60%, transparent 62%),
+    radial-gradient(5px 6px at 150px 120px, rgba(194, 112, 58, .12) 60%, transparent 62%),
+    radial-gradient(2.6px 3px at 143px 111px, rgba(194, 112, 58, .12) 60%, transparent 62%),
+    radial-gradient(2.6px 3px at 150px 107px, rgba(194, 112, 58, .12) 60%, transparent 62%),
+    radial-gradient(2.6px 3px at 157px 111px, rgba(194, 112, 58, .12) 60%, transparent 62%);
+  background-size: 220px 190px;
+}
+
+/* ---------------------------------------------------------------------- forest */
+:root[data-skin="forest"] {
+  --bg: #eef3ee;
+  --panel: #ffffff;
+  --panel-2: #f2f7f2;
+  --panel-3: #e3ece4;
+  --line: #dde7de;
+  --line-strong: #bccdbe;
+  --text: #16241a;
+  --text-2: #465447;
+  --text-3: #606c61;
+  --navy: #1f3a2a;
+  --navy-2: #2b5038;
+  --aqua: #8fd694;
+  --primary: #286943;
+  --primary-soft: rgba(45, 118, 75, .14);
+  --success: #25623e;
+  --success-ink: #fff;
+  --success-soft: rgba(47, 125, 79, .16);
+  --warning: #785607;
+  --warning-soft: rgba(141, 102, 8, .16);
+  --danger: #a04038;
+  --danger-soft: rgba(180, 72, 63, .12);
+  --violet: #485a87;
+  --violet-soft: rgba(86, 108, 161, .14);
+  --brand: #1f3a2a;
+  --shadow: 0 1px 2px rgba(22, 36, 26, .05), 0 8px 24px -16px rgba(22, 36, 26, .3);
+  --shadow-2: 0 2px 6px rgba(22, 36, 26, .07), 0 18px 44px -22px rgba(22, 36, 26, .38);
+  --shadow-cta: 0 10px 24px -12px rgba(31, 58, 42, .5);
+  --backdrop: rgba(22, 36, 26, .45);
+  --glow-1: rgba(143, 214, 148, .22);
+  --glow-2: rgba(47, 125, 79, .10);
+  --hero-grad: linear-gradient(135deg, #e2f2e4 0%, #eef6ee 55%, #f7fbf7 100%);
+  --feat-a: #1f4d33;
+  --feat-b: #173a28;
+  --feat-c: #3a6b3f;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #d6ead8;
+  --ring-attention: #b4483f;
+  --ring-new: #8fd694;
+  --ring-quiet: #bccdbe;
+  --band-l1: 92%;
+  --band-l2: 96%;
+  /* paper and ink: lines only, no lift anywhere — that is the whole idea, so `--elev` is none */
+  --r-card: 16px;
+  --r-inner: 12px;
+  --r-field: 8px;
+  --elev: none;
+  --edge: 1px solid var(--line-strong);
+  --ink: 1.5px;
+  --r-pill: 8px;
+  color-scheme: light;
+}
+
+/* forest has no stars and no scan lines: its layer is the grain of the paper it is printed on */
+:root[data-skin="forest"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 8px 12px, rgba(31, 58, 42, .10) 50%, transparent),
+    radial-gradient(1px 1px at 34px 46px, rgba(31, 58, 42, .08) 50%, transparent),
+    radial-gradient(1px 1px at 52px 18px, rgba(31, 58, 42, .07) 50%, transparent),
+    radial-gradient(1px 1px at 20px 58px, rgba(31, 58, 42, .09) 50%, transparent),
+    radial-gradient(70% 50% at 100% 0%, rgba(47, 125, 79, .07), transparent 70%);
+  background-size: 64px 64px, 64px 64px, 64px 64px, 64px 64px, 100% 100%;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat;
+}
+
+/* a skin's decorative layer is decoration: it goes away when motion is not welcome — either because
+   the system says so, or because the person asked for a quiet screen this evening */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-skin="night"] body::after { animation: none; }
+}
+
+/* ================================================================ THE SEASONS
+ * One skin to the person — «Пори року» — and four to the stylesheet: the look is whatever season it is
+ * where they are. `lib/theme.ts` turns the choice into one of these four names, and the portal's ground
+ * draws the matching wood: blossom, full leaf, turning leaf, snow. (Taras, 2026-09-22.) */
+/* spring: new green, and blossom for the accent */
+:root[data-skin="spring"] {
+  --bg: #f3f8f1;
+  --panel: #ffffff;
+  --panel-2: #f4f9f2;
+  --panel-3: #e6f0e3;
+  --line: #dfeadb;
+  --line-strong: #bdd2b8;
+  --text: #182418;
+  --text-2: #485a48;
+  --text-3: #5f6e5f;
+  --navy: #23452c;
+  --navy-2: #2f5c3b;
+  --aqua: #ffb7cf;
+  --primary: #246236;
+  --primary-soft: rgba(42, 111, 63, .13);
+  --success: #25623e;
+  --success-ink: #fff;
+  --success-soft: rgba(47, 125, 79, .16);
+  --warning: #755517;
+  --warning-soft: rgba(146, 105, 28, .18);
+  --danger: #a8324a;
+  --danger-soft: rgba(180, 60, 85, .12);
+  --violet: #6d4383;
+  --violet-soft: rgba(140, 98, 169, .15);
+  --brand: #23452c;
+  --shadow: 0 1px 2px rgba(24, 36, 24, .05), 0 8px 24px -16px rgba(24, 36, 24, .28);
+  --shadow-2: 0 2px 6px rgba(24, 36, 24, .07), 0 18px 44px -22px rgba(24, 36, 24, .36);
+  --shadow-cta: 0 10px 24px -12px rgba(35, 69, 44, .5);
+  --backdrop: rgba(24, 36, 24, .45);
+  --glow-1: rgba(255, 183, 207, .30);
+  --glow-2: rgba(140, 210, 150, .16);
+  --hero-grad: linear-gradient(135deg, #ffe9f1 0%, #eef8ec 55%, #f9fdf8 100%);
+  --feat-a: #2f6b45;
+  --feat-b: #1d4a35;
+  --feat-c: #7a3f63;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #e4f3e2;
+  --ring-attention: #c0355e;
+  --ring-new: #ffb7cf;
+  --elev: 0 2px 4px rgba(24, 36, 24, .05), 0 16px 40px -24px rgba(24, 36, 24, .32);
+  --ring-quiet: var(--line-strong);
+  --band-l1: 92%;
+  --band-l2: 96%;
+  --r-card: 22px;
+  --r-inner: 16px;
+  --r-field: 12px;
+  --pad: 22px;
+  --gap: 18px;
+  --edge: 1px solid var(--line);
+  --ink: 1.75px;
+  --r-pill: 999px;
+  --r-mark: 6px;
+  color-scheme: light;
+}
+
+/* summer: full leaf and evening gold */
+:root[data-skin="summer"] {
+  --bg: #f6f7ec;
+  --panel: #fffffb;
+  --panel-2: #f6f8ea;
+  --panel-3: #eaeed6;
+  --line: #e2e7cd;
+  --line-strong: #c3cc9f;
+  --text: #1c2413;
+  --text-2: #4b563a;
+  --text-3: #626c50;
+  --navy: #274a1f;
+  --navy-2: #33602a;
+  --aqua: #ffd65c;
+  --primary: #2a6420;
+  --primary-soft: rgba(47, 111, 35, .13);
+  --success: #25623e;
+  --success-ink: #fff;
+  --success-soft: rgba(47, 125, 79, .16);
+  --warning: #6a4c10;
+  --warning-soft: rgba(146, 105, 28, .18);
+  --danger: #a8324a;
+  --danger-soft: rgba(180, 60, 85, .12);
+  --violet: #55528f;
+  --violet-soft: rgba(98, 95, 169, .15);
+  --brand: #274a1f;
+  --shadow: 0 1px 2px rgba(28, 36, 19, .05), 0 8px 24px -16px rgba(28, 36, 19, .28);
+  --shadow-2: 0 2px 6px rgba(28, 36, 19, .07), 0 18px 44px -22px rgba(28, 36, 19, .36);
+  --shadow-cta: 0 10px 24px -12px rgba(39, 74, 31, .5);
+  --backdrop: rgba(28, 36, 19, .45);
+  --glow-1: rgba(255, 214, 92, .30);
+  --glow-2: rgba(120, 190, 90, .16);
+  --hero-grad: linear-gradient(135deg, #fff6cf 0%, #f3f8e4 55%, #fbfdf4 100%);
+  --feat-a: #2f6b2a;
+  --feat-b: #1f4a22;
+  --feat-c: #6b6a1c;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #eef3d4;
+  --ring-attention: #c0355e;
+  --ring-new: #ffd65c;
+  --elev: 0 2px 4px rgba(28, 36, 19, .05), 0 16px 40px -24px rgba(28, 36, 19, .32);
+  --ring-quiet: var(--line-strong);
+  --band-l1: 92%;
+  --band-l2: 96%;
+  --r-card: 22px;
+  --r-inner: 16px;
+  --r-field: 12px;
+  --pad: 22px;
+  --gap: 18px;
+  --edge: 1px solid var(--line);
+  --ink: 1.75px;
+  --r-pill: 999px;
+  --r-mark: 6px;
+  color-scheme: light;
+}
+
+/* autumn: turning leaf, amber light */
+:root[data-skin="autumn"] {
+  --bg: #fbf3e8;
+  --panel: #fffdf9;
+  --panel-2: #faf0e2;
+  --panel-3: #f2e3cf;
+  --line: #eadbc5;
+  --line-strong: #d3bb98;
+  --text: #2e2216;
+  --text-2: #66513a;
+  --text-3: #74604a;
+  --navy: #5a3414;
+  --navy-2: #704320;
+  --aqua: #ffb454;
+  --primary: #82420f;
+  --primary-soft: rgba(160, 84, 20, .14);
+  --success: #25623e;
+  --success-ink: #fff;
+  --success-soft: rgba(47, 125, 79, .16);
+  --warning: #6a4c10;
+  --warning-soft: rgba(146, 105, 28, .18);
+  --danger: #9e1f44;
+  --danger-soft: rgba(190, 45, 85, .13);
+  --violet: #5f4585;
+  --violet-soft: rgba(127, 98, 169, .16);
+  --brand: #5a3414;
+  --shadow: 0 1px 2px rgba(90, 52, 20, .05), 0 8px 24px -16px rgba(90, 52, 20, .3);
+  --shadow-2: 0 2px 6px rgba(90, 52, 20, .07), 0 18px 44px -22px rgba(90, 52, 20, .4);
+  --shadow-cta: 0 10px 24px -12px rgba(90, 52, 20, .5);
+  --backdrop: rgba(46, 34, 22, .45);
+  --glow-1: rgba(255, 180, 84, .24);
+  --glow-2: rgba(200, 90, 40, .12);
+  --hero-grad: linear-gradient(135deg, #ffe9cf 0%, #fdf1e2 55%, #fffaf2 100%);
+  --feat-a: #9a4a12;
+  --feat-b: #6e2f10;
+  --feat-c: #964d16;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #ffe6cc;
+  --ring-attention: #c0355e;
+  --ring-new: #ffb454;
+  --elev: 0 2px 4px rgba(90, 52, 20, .06), 0 16px 40px -24px rgba(90, 52, 20, .4);
+  --ring-quiet: var(--line-strong);
+  --band-l1: 92%;
+  --band-l2: 96%;
+  --r-card: 22px;
+  --r-inner: 16px;
+  --r-field: 12px;
+  --pad: 22px;
+  --gap: 18px;
+  --edge: 1px solid var(--line);
+  --ink: 1.75px;
+  --r-pill: 999px;
+  --r-mark: 6px;
+  color-scheme: light;
+}
+
+/* winter: snow light, deep blue */
+:root[data-skin="winter"] {
+  --bg: #eef3f8;
+  --panel: #ffffff;
+  --panel-2: #f3f7fb;
+  --panel-3: #e6edf5;
+  --line: #dde6ef;
+  --line-strong: #bfcddc;
+  --text: #101b2a;
+  --text-2: #49566a;
+  --text-3: #586477;
+  --navy: #12314f;
+  --navy-2: #1b4570;
+  --aqua: #9fd8ff;
+  --primary: #1a5788;
+  --primary-soft: rgba(29, 95, 150, .12);
+  --success: #06633f;
+  --success-ink: #fff;
+  --success-soft: rgba(8, 125, 84, .12);
+  --warning: #745200;
+  --warning-soft: rgba(146, 103, 0, .14);
+  --danger: #b3263a;
+  --danger-soft: rgba(190, 45, 65, .10);
+  --violet: #5146a8;
+  --violet-soft: rgba(90, 79, 184, .12);
+  --brand: #12314f;
+  --shadow: 0 1px 2px rgba(18, 49, 79, .05), 0 8px 24px -16px rgba(18, 49, 79, .28);
+  --shadow-2: 0 2px 6px rgba(18, 49, 79, .07), 0 18px 44px -22px rgba(18, 49, 79, .36);
+  --shadow-cta: 0 10px 24px -12px rgba(18, 49, 79, .5);
+  --backdrop: rgba(16, 27, 42, .45);
+  --glow-1: rgba(159, 216, 255, .30);
+  --glow-2: rgba(120, 150, 230, .14);
+  --hero-grad: linear-gradient(135deg, #e3f1ff 0%, #eef4fb 55%, #f9fbfe 100%);
+  --feat-a: #1c4f80;
+  --feat-b: #14305a;
+  --feat-c: #2a5f98;
+  --feat-ink: #ffffff;
+  --feat-ink-2: #d6e8fb;
+  --ring-attention: #c8334a;
+  --ring-new: #9fd8ff;
+  --elev: 0 2px 4px rgba(18, 49, 79, .05), 0 16px 40px -24px rgba(18, 49, 79, .34);
+  --ring-quiet: var(--line-strong);
+  --band-l1: 92%;
+  --band-l2: 96%;
+  --r-card: 22px;
+  --r-inner: 16px;
+  --r-field: 12px;
+  --pad: 22px;
+  --gap: 18px;
+  --edge: 1px solid var(--line);
+  --ink: 1.75px;
+  --r-pill: 999px;
+  --r-mark: 6px;
+  color-scheme: light;
+}
+
+:root[data-quiet] { --dur: 0ms; }
+:root[data-quiet] body::after { animation: none !important; }
+/* almost everything that moves in this shell is a transition, not an animation: turning off only the
+   animations left the nav mark, the duotone fill and the expanding section still gliding. */
+:root[data-quiet] *,
+:root[data-quiet] *::before,
+:root[data-quiet] *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* the swatch in the theme menu: the skin's own sky in a circle */
+.swatch-night { background: linear-gradient(140deg, #182350, #070b18); }
+.swatch-cyber { background: linear-gradient(140deg, #ff2fb0, #22e0ff); }
+.swatch-paws { background: linear-gradient(140deg, #ffb26b, #c2703a); }
+.swatch-forest { background: linear-gradient(140deg, #8fd694, #2f7d4f); }
+.swatch-season { background: conic-gradient(from 225deg, #ffb7cf 0 25%, #9ccf6a 0 50%, #ffb454 0 75%, #9fd8ff 0); }
+
+/* Windows high contrast and any other forced palette: the system replaces every colour, so a design
+   that leans on background tints alone stops speaking. Here the shapes keep their meaning — borders
+   become system borders, the selected item is drawn with the system's own highlight, and nothing
+   relies on a tint that the mode has just removed. */
+@media (forced-colors: active) {
+  /* `:root[data-skin="night"]` outranks a bare `:root`, so the skins kept their own colours here and
+     the whole block did nothing for anybody who had chosen one */
+  :root, :root[data-skin] {
+    --panel: Canvas; --panel-2: Canvas; --panel-3: Canvas; --bg: Canvas;
+    --text: CanvasText; --text-2: CanvasText; --text-3: GrayText;
+    --line: ButtonBorder; --line-strong: ButtonBorder;
+    --primary: LinkText; --brand: CanvasText;
+    /* the skin's form goes with its palette: no lift, one visible edge, no blur */
+    --elev: none; --edge: 1px solid ButtonBorder;
+    /* and the soft tints are LYRA's colours too: leaving them is exactly what this mode forbids */
+    --primary-soft: Canvas; --success-soft: Canvas; --warning-soft: Canvas;
+    --danger-soft: Canvas; --violet-soft: Canvas;
+    --glow-1: transparent; --glow-2: transparent;
+    --hero-grad: Canvas;
+    --cta: ButtonFace; --cta-ink: ButtonText; --cta-hover: ButtonFace; --on-primary: Canvas;
+    --success: ButtonFace; --success-ink: ButtonText;
+  }
+  /* a card is told apart by its edge, not by its shade */
+  .shadow-card, .surface, [class*="shadow-"] { box-shadow: none; border: 1px solid ButtonBorder; }
+  /* a blurred backdrop is a tint by another name, and it also traps fixed children */
+  [class*="backdrop-blur"], .surface { backdrop-filter: none; }
+  /* state that was carried by a soft fill needs an outline of its own */
+  [aria-current="page"], [aria-selected="true"], [aria-pressed="true"] {
+    outline: 2px solid Highlight; outline-offset: -2px; forced-color-adjust: none; color: Highlight;
+  }
+  /* decoration is noise when the palette is not ours */
+  body::before, body::after { display: none; }
+  /* A bar drawn with a background is data. The system paints every background the same, so the chart
+     disappears — these keep their own ink and gain an edge, which is the one thing that still reads. */
+  [data-ink] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    outline: 1px solid ButtonBorder;
+  }
+}
+
+/* A phone held sideways is 640 wide and 390 tall: wide enough for the rail by the old rule and far
+   too short for five rows of it — the fifth place sat below the fold of a 76px column with no labels
+   and nothing to say it scrolled. Below this height the thumb keeps its bar.
+   Unlayered on purpose: it has to outrank the `sm:` utilities it is correcting. */
+/* The create button stands in the page's right gutter, and below about 1356px there is no gutter to
+   stand in — 1180px of content plus the button's own 88px. A floating action button is *meant* to sit
+   over content, so the answer is not to reserve a column: padding the whole page pushed the centred
+   layout 44px off-centre at exactly two of the three desktop widths in the screenshot matrix. What has
+   to move is the one control the product puts in that same corner — the conversation's Send button.
+   Unlayered, because it has to beat Tailwind's own `md:` utilities on the same element (the same
+   reason the short-landscape rule below is here). */
+@media (min-width: 768px) and (max-width: 1355px) {
+  [data-app-main] [data-chat-composer] { padding-right: 5rem; }   /* the practice only: the portal has no create button */
+}
+
+@media (min-width: 640px) and (max-height: 520px) {
+  [data-shell-rail] { display: none; }
+  [data-shell-top] { display: flex; }
+  [data-shell-bar] { display: block; }
+  [data-shell-main] { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+}
+
+/* ------------------------------------------------------------------ on paper
+   A therapist asked for a session record — by a client, an insurer, a court — had no route but a
+   screenshot: there was not one `@media print` rule in the product, and `body` paints a near-black
+   ground on the dark skins, so Cmd+P produced a page of ink. Printing is a real use of a clinical
+   record, so it gets a real stylesheet: white ground, black text, no chrome, and nothing interactive.
+
+   Unlayered, like the other rules here, so it wins over the utilities on the same elements. */
+@media print {
+  :root, :root[data-theme="dark"], :root[data-skin="night"], :root[data-skin="cyber"],
+  :root[data-skin="forest"], :root[data-skin="paws"] {
+    --bg: #fff; --bg-2: #fff; --panel: #fff; --panel-2: #fff; --panel-3: #fff;
+    --text: #000; --text-2: #222; --text-3: #444;
+    --line: #bbb; --line-strong: #888;
+    --primary: #000; --cta: #000; --cta-ink: #fff; --on-primary: #fff;
+    --elev: none; --shadow: none; --shadow-2: none; --shadow-lg: none; --shadow-cta: none;
+    --hero-grad: none; --dur: 0ms;
+  }
+  html, body { background: #fff !important; color: #000 !important; }
+  body::before, body::after { display: none !important; }   /* the skin's decorative layer */
+
+  /* the application around the document: a header, a navigation, a floating button and a dock are not
+     part of a clinical record, and neither is anything a reader cannot press on paper */
+  [data-app-header], [data-app-nav], [data-app-fab], [data-app-dock], [data-shell-bar], [data-shell-rail],
+  [data-shell-top], [data-print-hide] { display: none !important; }
+
+  [data-app-main] { max-width: none !important; padding: 0 !important; }
+  .surface, [class*="rounded-card"] { border: 1px solid #bbb !important; box-shadow: none !important; }
+
+  /* a section is not split across two sheets when it can be helped, and the first page carries the head */
+  section, article, .surface { break-inside: avoid; }
+  h1, h2, h3, [class*="font-display"] { break-after: avoid; }
+  /* Nothing a reader cannot press.
+     Marking each control by hand missed most of them — a printed clinical protocol carried «Видалити
+     сесію», three «Оцінити» buttons, kebab menus and «+ у сесію». So the default is the other way
+     round: a control does not print unless it is the *value* of something. What is kept is a control
+     that is currently chosen (a selected segment, a ticked box) and the native inputs, which print the
+     text a person typed. `data-print-keep` is the way back in for anything else. */
+  button, [role="button"], [role="menu"], [role="menuitem"], summary {
+    display: none !important;
+  }
+  button[aria-pressed="true"], button[aria-checked="true"], [role="radio"][aria-checked="true"],
+  [role="button"][aria-pressed="true"], [data-print-keep], [data-print-keep] * {
+    display: revert !important;
+    background: none !important;
+    color: #000 !important;
+    border: 1px solid #888;
+  }
+  input, select, textarea {
+    -webkit-appearance: none; appearance: none;
+    background: none !important; color: #000 !important; border: none !important;
+    box-shadow: none !important; resize: none;
+  }
+  input[type="checkbox"], input[type="radio"] { -webkit-appearance: auto; appearance: auto; }
+  @page { margin: 16mm 14mm; }
+}

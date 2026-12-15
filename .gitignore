@@ -1,0 +1,36 @@
+backend/target/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+.pytest_cache/
+.DS_Store
+backups/
+frontend/node_modules/
+frontend/dist/
+frontend/dev-dist/
+data/
+.e2e-out/
+docs/LYRA.artifact.html
+
+# Working notes stay local: the repository speaks English (Taras, 2026-09-17)
+ЗВІТ.md
+brain/
+docs/screenshots/*.jpg
+frontend/tsconfig.tsbuildinfo
+.shots/
+
+# a reviewer's throwaway browser drivers
+frontend/.rev-*.mjs
+frontend/dbg.mjs
+
+# Private or local-only, kept out of the public repository (2026-12-15):
+# agent instructions and IDE settings
+CLAUDE.md
+.idea/
+# generated Ukrainian HTML documentation (21 MB) and its generator, plus the abandoned archify experiment
+docs/LYRA.html
+docs/build-docs.py
+docs/diagrams.py
+docs/archify/

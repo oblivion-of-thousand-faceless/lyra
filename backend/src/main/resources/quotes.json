@@ -1,0 +1,1127 @@
+[
+ {
+  "code": "p001",
+  "uk": "Можна втомитися і від хорошого.",
+  "en": "It is possible to be tired of good things too.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p002",
+  "uk": "Відпочинок не треба заслужити.",
+  "en": "Rest does not have to be earned.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p003",
+  "uk": "Сьогодні можна зробити менше, ніж учора.",
+  "en": "Today is allowed to hold less than yesterday.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p004",
+  "uk": "Не кожен день мусить мати підсумок.",
+  "en": "Not every day needs a conclusion.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p005",
+  "uk": "Можна не знати, що відчуваєш. Це теж відповідь.",
+  "en": "Not knowing what you feel is also an answer.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p006",
+  "uk": "Можна передумати.",
+  "en": "Changing your mind is allowed.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p007",
+  "uk": "Повільно — це теж швидкість.",
+  "en": "Slow is also a speed.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p008",
+  "uk": "Можна просити про допомогу до того, як стане нестерпно.",
+  "en": "Help can be asked for before it becomes unbearable.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p009",
+  "uk": "Сльози — не поломка. Це робота.",
+  "en": "Tears are not a malfunction. They are work.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p010",
+  "uk": "Можна радіти, коли комусь поруч важко.",
+  "en": "Joy is allowed while someone nearby is struggling.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p011",
+  "uk": "«Ні» — повне речення.",
+  "en": "“No” is a complete sentence.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p012",
+  "uk": "Можна сумувати за тим, що саме вирішилося залишити.",
+  "en": "It is possible to miss what you chose to leave.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p013",
+  "uk": "Тіло має право на свій темп.",
+  "en": "The body is entitled to its own pace.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p014",
+  "uk": "Можна не відповідати одразу.",
+  "en": "Not answering right away is allowed.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p015",
+  "uk": "Добрий день не зобовʼязує до наступного доброго.",
+  "en": "A good day does not oblige the next one to be good.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p016",
+  "uk": "Можна бути вдячним і втомленим водночас.",
+  "en": "Grateful and tired can be true at once.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p017",
+  "uk": "Незакінчене сьогодні нікуди не тікає.",
+  "en": "What is unfinished today is not running away.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p018",
+  "uk": "Можна відчувати злість і лишатися доброю людиною.",
+  "en": "Anger and being a kind person fit in one life.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p019",
+  "uk": "Спокійний вечір — теж досягнення.",
+  "en": "A quiet evening is an achievement too.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p020",
+  "uk": "Можна потребувати тиші.",
+  "en": "Needing silence is allowed.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p021",
+  "uk": "Те, що іншим дається легко, не мусить бути легким тут.",
+  "en": "What is easy for others does not have to be easy here.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "p022",
+  "uk": "Можна почати ще раз. І ще.",
+  "en": "Starting again is allowed. And again.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "permission",
+  "intensity": "soft"
+ },
+ {
+  "code": "c001",
+  "uk": "Те, що важко, не означає, що щось робиться неправильно.",
+  "en": "Hard does not mean it is being done wrong.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c002",
+  "uk": "Десь зараз хтось відчуває те саме — і теж думає, що сам.",
+  "en": "Somewhere someone feels the same right now — and also thinks they are alone.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c003",
+  "uk": "Сумніви приходять до всіх, хто робить щось важливе.",
+  "en": "Doubt visits everyone who does something that matters.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c004",
+  "uk": "Ніхто не тримається так рівно, як здається збоку.",
+  "en": "No one holds as steady as it looks from outside.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c005",
+  "uk": "Погані дні бувають у людей, яких ми вважаємо сильними.",
+  "en": "The people we call strong have bad days too.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c006",
+  "uk": "Потребувати інших — людська риса, а не вада.",
+  "en": "Needing others is a human trait, not a flaw.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c007",
+  "uk": "Страх перед змінами — не ознака слабкості, а ознака того, що це важить.",
+  "en": "Fear of change is not weakness; it is a sign that it matters.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c008",
+  "uk": "Ніхто не народився з умінням говорити про складне.",
+  "en": "Nobody was born knowing how to talk about hard things.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c009",
+  "uk": "Помилятися — спільна мова всіх людей.",
+  "en": "Being wrong is a language every person speaks.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c010",
+  "uk": "Те, що соромно сказати вголос, хтось уже казав. І його вислухали.",
+  "en": "What feels shameful to say aloud has been said before. And it was heard.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c011",
+  "uk": "Втома від боротьби знайома кожному, хто боровся довго.",
+  "en": "Being tired of the struggle is known to everyone who has struggled long.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c012",
+  "uk": "Самотність серед людей — теж досвід, який мають інші.",
+  "en": "Loneliness among people is an experience others share.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c013",
+  "uk": "Ніхто не одужує по прямій.",
+  "en": "Nobody heals in a straight line.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c014",
+  "uk": "Повертатися до старих звичок — частина дороги, а не її кінець.",
+  "en": "Returning to old habits is part of the road, not the end of it.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c015",
+  "uk": "Кожен, хто чогось навчився, колись цього не вмів.",
+  "en": "Everyone who learned something once could not do it.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c016",
+  "uk": "Бути недосконалим — єдиний спосіб бути людиною.",
+  "en": "Imperfect is the only way to be a person.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c017",
+  "uk": "Тривога про майбутнє — доказ того, що воно небайдуже.",
+  "en": "Worry about the future is proof that it matters.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c018",
+  "uk": "Порівнювати свій зсередини з чужим ззовні — нерівна гра.",
+  "en": "Comparing your inside to someone's outside is an uneven game.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c019",
+  "uk": "Те, що сьогодні не вийшло, не виходило колись і в інших.",
+  "en": "What did not work today has not worked for others before.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c020",
+  "uk": "Розгубленість — звичайний стан перед чимось новим.",
+  "en": "Feeling lost is the usual state before something new.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c021",
+  "uk": "Багато хто тримається на маленьких речах. Це нормально.",
+  "en": "Many people are held together by small things. That is normal.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "c022",
+  "uk": "Просити пробачення і пробачати — обидва вміння набуті.",
+  "en": "Asking forgiveness and forgiving are both learned skills.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "common",
+  "intensity": "soft"
+ },
+ {
+  "code": "s001",
+  "uk": "Не весь день. Наступні десять хвилин.",
+  "en": "Not the whole day. The next ten minutes.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s002",
+  "uk": "Найменший крок, який не страшно зробити, — достатній.",
+  "en": "The smallest step that is not frightening is enough.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s003",
+  "uk": "Склянка води — теж турбота про себе.",
+  "en": "A glass of water also counts as care.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s004",
+  "uk": "Почати можна з того, що вже під рукою.",
+  "en": "It can begin with what is already at hand.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s005",
+  "uk": "Одна справа. Потім буде видно.",
+  "en": "One thing. Then we will see.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s006",
+  "uk": "Пʼять хвилин надворі змінюють більше, ніж здається.",
+  "en": "Five minutes outside change more than it seems.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s007",
+  "uk": "Зроблене абияк — краще, ніж ідеальне, якого немає.",
+  "en": "Done roughly beats perfect that does not exist.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s008",
+  "uk": "Не треба бачити всю дорогу. Досить наступного повороту.",
+  "en": "The whole road need not be seen. The next turn is enough.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s009",
+  "uk": "Вчасно лягти спати — рішення на користь завтрашнього дня.",
+  "en": "Going to bed on time is a decision in favour of tomorrow.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s010",
+  "uk": "Маленьке «зробив» важить більше за велике «збирався».",
+  "en": "A small “done” weighs more than a big “meant to”.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s011",
+  "uk": "Один дзвінок. Одне повідомлення. Одна відповідь.",
+  "en": "One call. One message. One reply.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s012",
+  "uk": "Коли не знаєш, з чого почати, — почни з найлегшого.",
+  "en": "When it is unclear where to begin, begin with the easiest.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s013",
+  "uk": "Рух повертає сили частіше, ніж чекання сил.",
+  "en": "Moving brings strength back more often than waiting for it.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s014",
+  "uk": "Сьогоднішній мінімум — це все одно більше, ніж нуль.",
+  "en": "Today's minimum is still more than zero.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s015",
+  "uk": "Прибраний куток — уже інша кімната.",
+  "en": "One tidy corner is already a different room.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s016",
+  "uk": "Записати думку — означає вийняти її з голови.",
+  "en": "Writing a thought down means taking it out of the head.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s017",
+  "uk": "Щоб продовжити, не обовʼязково мати настрій.",
+  "en": "Mood is not required to continue.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s018",
+  "uk": "Вдих. Видих повільніший за вдих. Ще раз.",
+  "en": "Breathe in. Breathe out slower than in. Again.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s019",
+  "uk": "План на день може складатися з одного пункту.",
+  "en": "A plan for the day can have one item.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s020",
+  "uk": "Те, що зроблено сьогодні, завтра вже не треба починати.",
+  "en": "What is done today does not have to be started tomorrow.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s021",
+  "uk": "Спершу поїсти. Потім вирішувати.",
+  "en": "Eat first. Decide after.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "s022",
+  "uk": "Десять хвилин — і можна зупинитися. Часто не захочеться.",
+  "en": "Ten minutes — then stopping is allowed. Often you will not want to.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "step",
+  "intensity": "direct"
+ },
+ {
+  "code": "d001",
+  "uk": "Думка — це ще не факт.",
+  "en": "A thought is not yet a fact.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d002",
+  "uk": "Почуття — це погода. Ти — небо.",
+  "en": "Feelings are weather. You are the sky.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d003",
+  "uk": "«Завжди» і «ніколи» рідко бувають правдою.",
+  "en": "“Always” and “never” are rarely true.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d004",
+  "uk": "Тривога голосна, але це не робить її правою.",
+  "en": "Anxiety is loud; that does not make it right.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d005",
+  "uk": "Те, що відчувається кінцем, часто виявляється серединою.",
+  "en": "What feels like the end often turns out to be the middle.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d006",
+  "uk": "Уночі все здається більшим, ніж є.",
+  "en": "At night everything looks bigger than it is.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d007",
+  "uk": "Можна помітити думку — і не йти за нею.",
+  "en": "A thought can be noticed without being followed.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d008",
+  "uk": "Внутрішній критик говорить упевнено. Це лише манера.",
+  "en": "The inner critic sounds certain. That is only its manner.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d009",
+  "uk": "Те, як я бачу себе в поганий день, — не портрет.",
+  "en": "How I see myself on a bad day is not a portrait.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d010",
+  "uk": "Сильне почуття минає швидше, якщо з ним не сперечатися.",
+  "en": "A strong feeling passes faster when it is not argued with.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d011",
+  "uk": "Що б я сказав другові, якби це сталося з ним?",
+  "en": "What would I say to a friend if this had happened to them?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d012",
+  "uk": "Спогад про біль — не те саме, що біль зараз.",
+  "en": "The memory of pain is not the same as pain now.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d013",
+  "uk": "Катастрофа в уяві ще не сталася.",
+  "en": "The catastrophe in the imagination has not happened.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d014",
+  "uk": "Чужа думка про мене — теж лише думка.",
+  "en": "Someone's opinion of me is also only a thought.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d015",
+  "uk": "Втома фарбує все в сіре. Це фарба, а не світ.",
+  "en": "Tiredness paints everything grey. That is paint, not the world.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d016",
+  "uk": "Один поганий розділ — не вся книжка.",
+  "en": "One bad chapter is not the whole book.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d017",
+  "uk": "Між «мені страшно» і «це небезпечно» є відстань.",
+  "en": "There is a distance between “I am afraid” and “this is dangerous”.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d018",
+  "uk": "Через рік це важитиме інакше.",
+  "en": "In a year this will weigh differently.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d019",
+  "uk": "Почуття приходять із повідомленням. Прочитати — не означає виконати.",
+  "en": "Feelings arrive with a message. Reading it does not mean obeying it.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d020",
+  "uk": "Я — не мій найгірший день.",
+  "en": "I am not my worst day.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d021",
+  "uk": "Думки, що повторюються, не стають від цього правдивішими.",
+  "en": "Thoughts that repeat do not become truer for it.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "d022",
+  "uk": "Можна відчувати провину і не бути винним.",
+  "en": "It is possible to feel guilty and not be guilty.",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "distance",
+  "intensity": "soft"
+ },
+ {
+  "code": "v001",
+  "uk": "Заради чого варто було прокинутися сьогодні?",
+  "en": "What was worth waking up for today?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v002",
+  "uk": "Що сьогодні було б маленьким кроком до життя, якого хочеться?",
+  "en": "What would be a small step today toward the life you want?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v003",
+  "uk": "Кому сьогодні можна сказати щось добре?",
+  "en": "Who could hear something kind from you today?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v004",
+  "uk": "Що з учорашнього дня хочеться забрати в сьогоднішній?",
+  "en": "What from yesterday is worth carrying into today?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v005",
+  "uk": "Яка справа сьогодні — про тебе, а не про обовʼязок?",
+  "en": "Which of today's tasks is about you and not about duty?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v006",
+  "uk": "Що зараз найважливіше — не найтерміновіше?",
+  "en": "What matters most now — not what is most urgent?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v007",
+  "uk": "Якою людиною хочеться бути в цій ситуації?",
+  "en": "What kind of person do you want to be in this situation?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v008",
+  "uk": "Що дає сили — і коли це було востаннє?",
+  "en": "What gives you strength — and when was the last time?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v009",
+  "uk": "За що можна подякувати собі цього тижня?",
+  "en": "What can you thank yourself for this week?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v010",
+  "uk": "Що хочеться памʼятати про цей період через пʼять років?",
+  "en": "What would you like to remember about this time in five years?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v011",
+  "uk": "Де сьогодні можна бути трохи чеснішим із собою?",
+  "en": "Where could you be a little more honest with yourself today?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v012",
+  "uk": "Що з того, чого уникаєш, насправді важить?",
+  "en": "Which of the things you avoid actually matters?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v013",
+  "uk": "Хто поруч робить життя теплішим?",
+  "en": "Who nearby makes life warmer?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v014",
+  "uk": "Що сьогодні можна відпустити?",
+  "en": "What could be let go of today?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v015",
+  "uk": "Чому ти навчився за останній рік — такого, що не видно ззовні?",
+  "en": "What have you learned in the past year that cannot be seen from outside?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v016",
+  "uk": "Що для тебе означає «достатньо»?",
+  "en": "What does “enough” mean to you?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v017",
+  "uk": "На що хочеться витрачати увагу?",
+  "en": "What do you want to spend attention on?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v018",
+  "uk": "Що з зробленого сьогодні було по-справжньому твоїм?",
+  "en": "Which of today's deeds was truly yours?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v019",
+  "uk": "Яка маленька річ сьогодні заслуговує бути поміченою?",
+  "en": "Which small thing today deserves to be noticed?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "v020",
+  "uk": "Про що хочеться розповісти на наступній зустрічі?",
+  "en": "What would you like to bring to the next session?",
+  "author_uk": "",
+  "author_en": "",
+  "theme": "values",
+  "intensity": "direct"
+ },
+ {
+  "code": "g001",
+  "uk": "Ми частіше страждаємо в уяві, ніж насправді.",
+  "en": "We suffer more often in imagination than in reality.",
+  "author_uk": "Сенека, «Моральні листи до Луцилія», 13",
+  "author_en": "Seneca, Moral Letters to Lucilius, 13",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g002",
+  "uk": "Іноді навіть жити — це вчинок мужності.",
+  "en": "Sometimes even to live is an act of courage.",
+  "author_uk": "Сенека, «Моральні листи до Луцилія», 78",
+  "author_en": "Seneca, Moral Letters to Lucilius, 78",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g003",
+  "uk": "Перешкода дії просуває дію. Те, що стоїть на шляху, стає шляхом.",
+  "en": "The impediment to action advances action. What stands in the way becomes the way.",
+  "author_uk": "Марк Аврелій, «Наодинці з собою», 5.20",
+  "author_en": "Marcus Aurelius, Meditations, 5.20",
+  "theme": "voices",
+  "intensity": "direct"
+ },
+ {
+  "code": "g004",
+  "uk": "Зазирни всередину. Там джерело добра, і воно битиме, доки копатимеш.",
+  "en": "Look within. Within is the fountain of good, and it will keep bubbling up if you keep digging.",
+  "author_uk": "Марк Аврелій, «Наодинці з собою», 7.59",
+  "author_en": "Marcus Aurelius, Meditations, 7.59",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g005",
+  "uk": "Людей бентежать не самі речі, а їхні судження про ці речі.",
+  "en": "People are disturbed not by things, but by the views they take of them.",
+  "author_uk": "Епіктет, «Енхіридіон», 5",
+  "author_en": "Epictetus, Enchiridion, 5",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g006",
+  "uk": "Коли ми більше не можемо змінити ситуацію, ми стоїмо перед викликом змінити себе.",
+  "en": "When we are no longer able to change a situation, we are challenged to change ourselves.",
+  "author_uk": "Віктор Франкл, «Людина в пошуках справжнього сенсу»",
+  "author_en": "Viktor Frankl, Man's Search for Meaning",
+  "theme": "voices",
+  "intensity": "direct"
+ },
+ {
+  "code": "g007",
+  "uk": "У людини можна відібрати все, крім одного: останньої з людських свобод — обирати своє ставлення до будь-яких обставин.",
+  "en": "Everything can be taken from a man but one thing: the last of the human freedoms — to choose one's attitude in any given set of circumstances.",
+  "author_uk": "Віктор Франкл, «Людина в пошуках справжнього сенсу»",
+  "author_en": "Viktor Frankl, Man's Search for Meaning",
+  "theme": "voices",
+  "intensity": "direct"
+ },
+ {
+  "code": "g008",
+  "uk": "Цікавий парадокс: коли я приймаю себе таким, яким є, тоді я можу змінюватися.",
+  "en": "The curious paradox is that when I accept myself just as I am, then I can change.",
+  "author_uk": "Карл Роджерс, «Становлення особистості»",
+  "author_en": "Carl Rogers, On Becoming a Person",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g009",
+  "uk": "Майте терпіння до всього нерозвʼязаного у вашому серці і спробуйте полюбити самі питання.",
+  "en": "Be patient toward all that is unsolved in your heart and try to love the questions themselves.",
+  "author_uk": "Райнер Марія Рільке, «Листи до молодого поета»",
+  "author_en": "Rainer Maria Rilke, Letters to a Young Poet",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g010",
+  "uk": "Нехай з тобою станеться все: краса і жах. Просто йди далі. Жодне почуття не остаточне.",
+  "en": "Let everything happen to you: beauty and terror. Just keep going. No feeling is final.",
+  "author_uk": "Райнер Марія Рільке, «Часослов»",
+  "author_en": "Rainer Maria Rilke, The Book of Hours",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g011",
+  "uk": "Посеред зими я нарешті збагнув, що в мені живе непереможне літо.",
+  "en": "In the midst of winter, I found there was, within me, an invincible summer.",
+  "author_uk": "Альбер Камю, «Повернення в Тіпазу»",
+  "author_en": "Albert Camus, Return to Tipasa",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g012",
+  "uk": "Подорож у тисячу лі починається з першого кроку.",
+  "en": "A journey of a thousand li begins with a single step.",
+  "author_uk": "Лао-цзи, «Дао де цзін», 64",
+  "author_en": "Lao Tzu, Tao Te Ching, 64",
+  "theme": "voices",
+  "intensity": "direct"
+ },
+ {
+  "code": "g013",
+  "uk": "Життя можна зрозуміти, лише озираючись назад; але прожити його треба, дивлячись уперед.",
+  "en": "Life can only be understood backwards; but it must be lived forwards.",
+  "author_uk": "Серен Кʼєркеґор, щоденники, 1843",
+  "author_en": "Søren Kierkegaard, Journals, 1843",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g014",
+  "uk": "Хто має навіщо жити, витримає майже будь-яке як.",
+  "en": "He who has a why to live for can bear almost any how.",
+  "author_uk": "Фрідріх Ніцше, «Присмерк ідолів»",
+  "author_en": "Friedrich Nietzsche, Twilight of the Idols",
+  "theme": "voices",
+  "intensity": "direct"
+ },
+ {
+  "code": "g015",
+  "uk": "Надія — це щось із перʼям, що в душі гніздиться.",
+  "en": "Hope is the thing with feathers that perches in the soul.",
+  "author_uk": "Емілі Дікінсон, вірш 314",
+  "author_en": "Emily Dickinson, poem 314",
+  "theme": "voices",
+  "intensity": "soft"
+ },
+ {
+  "code": "g016",
+  "uk": "Без надії таки сподіватись.",
+  "en": "To hope against hope.",
+  "author_uk": "Леся Українка, «Contra spem spero», 1890",
+  "author_en": "Lesia Ukrainka, Contra spem spero, 1890",
+  "theme": "voices",
+  "intensity": "direct"
+ },
+ {
+  "code": "g017",
+  "uk": "Лиш боротись — значить жить.",
+  "en": "Only to struggle means to live.",
+  "author_uk": "Іван Франко, «Vivere memento», 1883",
+  "author_en": "Ivan Franko, Vivere memento, 1883",
+  "theme": "voices",
+  "intensity": "direct"
+ }
+]

@@ -1,0 +1,17 @@
+# Just the database for local development: `docker compose -f docker-compose.dev.yml up -d`
+# Port 5433 so it does not fight a system PostgreSQL on 5432.
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kabinet
+      POSTGRES_USER: kabinet
+      POSTGRES_PASSWORD: kabinet
+    ports:
+      - "5433:5432"
+    volumes:
+      - kabinet-db-dev:/var/lib/postgresql/data
+
+volumes:
+  kabinet-db-dev:

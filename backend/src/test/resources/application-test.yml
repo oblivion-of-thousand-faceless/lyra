@@ -1,0 +1,17 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+app:
+  frontend-dir: ../frontend
+  storage-dir: target/test-files
+  jobs-enabled: false
+  ai:
+    api-key: ""
+  # tests never go to the network: without this the feed job pulled live articles into the test database
+  feed:
+    alerts-url: ""
+    alerts-api-key: ""
+    gdacs-url: ""
+    news-enabled: false
+    news-sources: []

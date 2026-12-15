@@ -1,0 +1,111 @@
+spring:
+  application:
+    name: kabinet
+  datasource:
+    url: ${KABINET_DB_URL:jdbc:postgresql://localhost:5433/kabinet}
+    username: ${KABINET_DB_USER:kabinet}
+    password: ${KABINET_DB_PASSWORD:kabinet}
+  jpa:
+    open-in-view: false
+    # Flyway owns the schema; Hibernate only validates the entities against it and fails at startup
+    # when the two drift apart — this replaces the prototype's "models = migrations" test.
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: always
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 30MB
+
+server:
+  port: ${KABINET_PORT:8810}
+  # The session belongs to the servlet container, so it is configured here — under `spring.servlet`
+  # these three keys were read by nobody: `SameSite` never reached the cookie, and the timeout fell
+  # back to Boot's thirty minutes, so a therapist who took a forty-minute appointment mid-note came
+  # back signed out. Boot binds unknown keys silently, which is why it looked configured for months.
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+      timeout: 30d
+  error:
+    include-message: never
+    include-stacktrace: never
+  # NOT `framework`. That registers ForwardedHeaderFilter, which rewrites getRemoteAddr() from
+  # X-Forwarded-For with no trusted-proxy list — and there is no proxy in front of this process, so
+  # the header came straight off the wire. PortalThrottle counts a caller by address, so one header
+  # per request bought a fresh bucket and the per-address ceiling stopped existing. Turn this back on
+  # only together with a trusted-proxy allowlist, when something actually terminates TLS in front.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+app:
+  # The directory with the built frontend (Vite build) or the raw files.
+  frontend-dir: ${KABINET_FRONTEND_DIR:../frontend/dist}
+  # Client files (documents). In Docker this is a volume.
+  storage-dir: ${KABINET_STORAGE_DIR:../data/files}
+  # Background jobs (reminders, mail, retention). Switched off in tests.
+  jobs-enabled: ${KABINET_JOBS_ENABLED:true}
+  # Mail: an empty host means letters only reach the email_outbox table and the log.
+  mail:
+    host: ${KABINET_MAIL_HOST:}
+    port: ${KABINET_MAIL_PORT:587}
+    username: ${KABINET_MAIL_USER:}
+    password: ${KABINET_MAIL_PASSWORD:}
+    from: ${KABINET_MAIL_FROM:LYRA <no-reply@lyra.local>}
+  # The public address for magic links. Empty means it is taken from the request.
+  public-base-url: ${KABINET_PUBLIC_BASE_URL:}
+  access-ttl-days: ${KABINET_ACCESS_TTL_DAYS:90}
+  registration-open: ${KABINET_REGISTRATION_OPEN:true}
+  # The feed: events near the client and news from the profession.
+  # Where a client's "something is broken" is posted. Blank: it is recorded in product_feedback and
+  # nothing is sent — which is the truth the portal tells them, so nothing lies either way.
+  feedback-email: ${KABINET_FEEDBACK_EMAIL:}
+  # It works without an alerts key and without an AI key: events come from GDACS, news without translation.
+  feed:
+    alerts-url: ${KABINET_ALERTS_URL:https://api.alerts.in.ua/v1/alerts/active.json}
+    alerts-api-key: ${KABINET_ALERTS_API_KEY:}
+    gdacs-url: ${KABINET_GDACS_URL:https://www.gdacs.org/xml/rss.xml}
+    news-enabled: ${KABINET_NEWS_ENABLED:true}
+    news-sources:
+      - "НПА|https://npa-ua.org/news/rss/|uk|1.0"
+      - "УНМЦ практичної психології|https://psyua.com.ua/feed/|uk|0.7"
+      - "MH4U|https://www.mh4u.in.ua/feed/|uk|0.7"
+      - "Психологічний часопис|https://apsijournal.com/index.php/psyjournal/gateway/plugin/WebFeedGatewayPlugin/rss2|uk|0.8"
+      - "Психологія і суспільство|https://pis.wunu.edu.ua/index.php/uapis/gateway/plugin/WebFeedGatewayPlugin/rss2|uk|0.6"
+      - "JAMA Psychiatry|https://jamanetwork.com/rss/site_14/onlineFirst_70.xml|en|0.9"
+      - "Psychotherapy Research|https://www.tandfonline.com/feed/rss/tpsr20|en|0.85"
+      - "APA Psychotherapy|https://psycnet.apa.org/journals/pst.rss|en|0.85"
+      - "Cochrane Evidence|https://www.cochrane.org/evidence/rss|en|0.9"
+      - "Beck Institute|https://beckinstitute.org/feed/|en|0.6"
+      - "PsyPost|https://www.psypost.org/feed/|en|0.3"
+  # The registry of external mini-apps: LYRA asks them for a space for the client
+  # and shows a short programme status on the card. Without a service key the app is visible
+  # but cannot be connected — which is exactly right on someone else's machine.
+  apps:
+    - code: polaris_atlas
+      name: Atlas
+      tab: Atlas
+      # two audiences, two sentences: the first is read by a therapist choosing, the second by the
+      # person whose space it is (the copy belongs to the marketplace, not to Taras's Atlas on 8801)
+      summary: Щоденні звички, кайдзен-марафон і календар днів. Клієнт веде свій простір, ви бачите поступ.
+      client-summary: Ваші щоденні звички, марафон і календар днів — тут, у вашому просторі.
+      base-url: ${KABINET_APP_POLARIS_URL:http://localhost:8802}
+      service-key: ${KABINET_APP_POLARIS_KEY:}
+  ai:
+    api-key: ${KABINET_ANTHROPIC_API_KEY:}
+    model: ${KABINET_LLM_MODEL:claude-sonnet-5}
+    monthly-cap-usd: 2.0
+    max-input-chars: 12000
